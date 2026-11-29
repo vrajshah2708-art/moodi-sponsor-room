@@ -45,7 +45,7 @@ export function Sidebar({ ws, workspaces }: { ws: string; workspaces: { ws: stri
             <Icon d={icon} />{label}</Link>;
         })}
       </nav>
-      <div className="mt-auto text-[12px] text-mute leading-relaxed px-2">Built by Vraj Shah for the RISA Labs Growth APM assignment. An independent case study, not affiliated with Mood Indigo or IIT Bombay.</div>
+      <div className="mt-auto text-[12px] text-mute leading-relaxed px-2">Built by Purvi Rathore (23B2163) for the RISA Labs Growth APM assignment. An independent case study, not affiliated with Mood Indigo or IIT Bombay.</div>
     </aside>
   );
 }

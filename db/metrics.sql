@@ -377,3 +377,13 @@ language sql stable as $$
          ((select c from col) + e + 1.28 * sd)::bigint
   from g where f_has_payment_records(p_ws) order by dd
 $$;
+
+-- Budget, spend to date and current owner per campaign. Null budget/spend = not recorded.
+create or replace function m_campaign_budget(p_ws text)
+returns table (sponsor_campaign_id text, campaign_name text, owner_name text, budget_inr bigint, spent_inr bigint, budget_used numeric)
+language sql stable as $$
+  select c.sponsor_campaign_id, c.campaign_name, coalesce(m.owner_name, c.owner_name), m.budget_inr, m.spent_inr,
+         case when m.budget_inr > 0 then round(m.spent_inr::numeric / m.budget_inr, 3) end
+  from src_campaigns c left join app_campaign_meta m on m.ws = c.ws and m.sponsor_campaign_id = c.sponsor_campaign_id
+  where c.ws = p_ws and not c.is_copy order by 1
+$$;

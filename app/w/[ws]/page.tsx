@@ -1,4 +1,4 @@
-import { metrics, resolveDay, eventInfo, q, season, projection, bankedByCampaign } from "@/lib/data";
+import { metrics, resolveDay, eventInfo, q, season, projection, bankedByCampaign, budgets } from "@/lib/data";
 import { evaluateRules } from "@/lib/rules";
 import { inr, pct, day, num } from "@/lib/fmt";
 import { PageHead, Kpi, Card, Section, CallBadge, Th, Td, Tag, FunnelBars, Chip, A, Note } from "@/components/ui";
@@ -11,16 +11,17 @@ export default async function Measure({ params, searchParams }: { params: Promis
   const d = await resolveDay(ws, sp.d);
   const ev = await eventInfo(ws);
   const day1 = ev.event_starts_at.slice(0, 10);
-  const [h, f, funnel, camps, rules, ser, owners, targets] = await Promise.all([
+  const [h, f, funnel, camps, rules, ser, owners, targets, bud] = await Promise.all([
     metrics.headline(ws, d), metrics.forecast(ws, d), metrics.funnel(ws, d), metrics.campaigns(ws, d), evaluateRules(ws, d), season(ws, d),
     q("select sponsor_campaign_id, owner_name from src_campaigns where ws=$1 and not is_copy", [ws]),
-    q("select effective_at::date::text d from src_targets where ws=$1 order by effective_at", [ws]),
+    q("select effective_at::date::text d from src_targets where ws=$1 order by effective_at", [ws]), budgets(ws),
   ]);
   const qs = sp.d ? `?d=${d}` : "";
   const markers = targets.slice(1).filter((t: any) => t.d <= d).map((t: any) => ({ day: t.d, label: "Goal revised" }));
   const fv = (k: string) => funnel.find((x: any) => x.stage === k)?.value ?? 0;
   const callFor = (id: string) => rules.calls.find((c) => c.subject_id === id && ["stop_channel", "scale_channel", "opt_out"].includes(c.rule));
-  const owner = (id: string) => owners.find((o: any) => o.sponsor_campaign_id === id)?.owner_name ?? "";
+  const owner = (id: string) => bud.find((o: any) => o.sponsor_campaign_id === id)?.owner_name ?? owners.find((o: any) => o.sponsor_campaign_id === id)?.owner_name ?? "";
+  const bOf = (id: string) => bud.find((o: any) => o.sponsor_campaign_id === id);
 
   // ---------- Supplied dataset: no invoices or payments ----------
   if (!h.has_payment_records) {
@@ -65,7 +66,7 @@ export default async function Measure({ params, searchParams }: { params: Promis
             <Td className="w-[30%]"><div className="h-2 rounded-full bg-line/70"><div className="h-full rounded-full bg-brand" style={{ width: `${(r.v / Math.max(1, h.signed_cash_value)) * 100}%` }} /></div></Td></tr>))}</tbody></table></div>
         <Note>Signing day = first partner_confirmed version of each standing cash deal. Typical corporate terms are 30–60 days, so most of this money would have arrived after the event.</Note>
       </Section>
-      <Campaigns camps={camps} callFor={callFor} owner={owner} qs={qs} ws={ws} banked={null} />
+      <Campaigns camps={camps} callFor={callFor} owner={owner} qs={qs} ws={ws} banked={null} bOf={bOf} />
     </div>);
   }
 
@@ -81,6 +82,7 @@ export default async function Measure({ params, searchParams }: { params: Promis
   const units = sumk(cashSlots, "units"), sold = sumk(cashSlots, "sold");
   const bigUnsold = cashSlots.filter((s: any) => s.sold === 0 && s.list_price_inr >= 3_000_000).map((s: any) => s.slot_name);
   const invoiced = Number(ser[ser.length - 1]?.invoiced ?? 0);
+  const spent = bud.reduce((a: number, b: any) => a + Number(b.spent_inr ?? 0), 0), budget = bud.reduce((a: number, b: any) => a + Number(b.budget_inr ?? 0), 0);
   const gapTone = fc >= goal * 0.95 ? "cash" : fc >= goal * 0.85 ? "warn" : "risk";
   return (<div>
     <PageHead title="Measure" right={<Chip>{h.target_version}</Chip>}>
@@ -92,7 +94,7 @@ export default async function Measure({ params, searchParams }: { params: Promis
       <Kpi label="Banked" value={inr(f.collected_inr)} sub={`of ${inr(goal)} goal · ${pct(f.collected_inr / goal)}`} progress={f.collected_inr / goal} tone="cash" />
       <Kpi label="Owed to us" value={inr(f.outstanding_inr)} sub={<>{inr(f.expected_from_receivables)} likely by Day 1 · <span className="text-risk">{inr(f.at_risk_inr)} at risk</span></>} progress={f.expected_from_receivables / Math.max(1, f.outstanding_inr)} />
       <Kpi label="Signed cash" value={inr(h.signed_cash_value)} sub={`${h.signed_partnerships} deals of ${h.signed_goal} goal · in-kind ${inr(h.signed_inkind_value)} not counted`} progress={h.signed_partnerships / h.signed_goal} />
-      <Kpi label="Core slots sold" value={`${sold} / ${units}`} sub={bigUnsold.length ? `Unsold: ${bigUnsold.join(", ")}` : "All big slots sold"} progress={sold / Math.max(1, units)} />
+      <Kpi label="Spend" value={inr(spent)} sub={<>of {inr(budget)} budget · ₹{Math.round(Number(f.collected_inr) / Math.max(1, spent))} banked per ₹1 · {sold}/{units} core slots sold</>} progress={spent / Math.max(1, budget)} tone="ink" tag="A" />
     </div>
     <div className="grid xl:grid-cols-[1.45fr_1fr] gap-4 mt-4">
       <Card title="Cash against the goal" sub="Cumulative ₹, excluding GST. The dashed line is the expected cash path to Day 1 from today's invoices; the shaded band is an ~80% range.">
@@ -139,23 +141,24 @@ export default async function Measure({ params, searchParams }: { params: Promis
       </div>
       <Note>* default delay for the segment: no late-paid invoice from that segment yet this season. Delays are learned from this season's late payments as they arrive.</Note>
     </Section>
-    <Campaigns camps={camps} callFor={callFor} owner={owner} qs={qs} ws={ws} banked={banked} />
+    <Campaigns camps={camps} callFor={callFor} owner={owner} qs={qs} ws={ws} banked={banked} bOf={bOf} />
   </div>);
 }
 
-function Campaigns({ camps, callFor, owner, qs, ws, banked }: { camps: any[]; callFor: (id: string) => any; owner: (id: string) => string; qs: string; ws: string; banked: any[] | null }) {
+function Campaigns({ camps, callFor, owner, qs, ws, banked, bOf }: { camps: any[]; callFor: (id: string) => any; owner: (id: string) => string; qs: string; ws: string; banked: any[] | null; bOf: (id: string) => any }) {
   const rows = [...camps].sort((a, b) => Number(b.signed_cash_value) - Number(a.signed_cash_value));
   const bk = (id: string) => Number(banked?.find((b: any) => b.sponsor_campaign_id === id)?.banked ?? 0);
   return (<Section title="Campaigns" right={<A href={`/w/${ws}/decide${qs}`}>See the reasoning in Decide →</A>}>
-    <div className="card overflow-x-auto"><table className="w-full min-w-[1000px]"><thead><tr>
-      <Th>Campaign</Th><Th>Call</Th><Th r>Attempts</Th><Th r>Brands</Th><Th r>Proposals</Th><Th r>Signed</Th><Th r>Win rate</Th><Th r>Signed cash</Th>{banked && <Th r>Banked</Th>}<Th r>Open value</Th><Th r>Days to sign</Th></tr></thead>
+    <div className="card overflow-x-auto"><table className="w-full min-w-[1150px]"><thead><tr>
+      <Th>Campaign</Th><Th>Call</Th><Th r>Attempts</Th><Th r>Brands</Th><Th r>Proposals</Th><Th r>Signed</Th><Th r>Win rate</Th><Th r>Signed cash</Th>{banked && <Th r>Banked</Th>}<Th r>Open value</Th><Th r>Days to sign</Th><Th r>Spend / budget</Th></tr></thead>
       <tbody>{rows.map((c) => { const call = callFor(c.sponsor_campaign_id); return (<tr key={c.sponsor_campaign_id} className="hover:bg-paper/60">
         <Td><div className="font-semibold">{c.campaign_name}</div><div className="text-[13px] text-mute">{owner(c.sponsor_campaign_id)} · {c.warm ? "warm" : "cold"}{c.status !== "active" ? ` · ${c.status}` : ""}</div></Td>
         <Td>{call ? <CallBadge call={call.call} /> : <span className="text-mute text-[13px]">—</span>}</Td>
         <Td r mono>{num(c.attempts)}</Td><Td r mono>{num(c.brands_touched)}</Td><Td r mono>{num(c.proposals)}</Td>
         <Td r mono className={Number(c.signed) === 0 ? "text-risk font-semibold" : ""}>{num(c.signed)}</Td>
         <Td r mono>{c.win_rate === null ? "—" : pct(c.win_rate)}</Td><Td r mono>{inr(c.signed_cash_value)}</Td>{banked && <Td r mono className="text-cash">{inr(bk(c.sponsor_campaign_id))}</Td>}
-        <Td r mono>{inr(c.open_value)}</Td><Td r mono>{c.median_days_to_sign === null ? "—" : `${Math.round(Number(c.median_days_to_sign))}d`}</Td></tr>); })}</tbody></table></div>
-    <Note>Attribution = the campaign the deal originated from. Win rate = signed ÷ (signed + lost + withdrawn). Days to sign = median days from opportunity to signature.</Note>
+        <Td r mono>{inr(c.open_value)}</Td><Td r mono>{c.median_days_to_sign === null ? "—" : `${Math.round(Number(c.median_days_to_sign))}d`}</Td>
+        <Td r mono className="text-[14px]">{bOf(c.sponsor_campaign_id)?.budget_inr == null ? <span className="text-mute">not recorded</span> : <>{inr(bOf(c.sponsor_campaign_id).spent_inr)}<span className="text-mute"> / {inr(bOf(c.sponsor_campaign_id).budget_inr)}</span></>}</Td></tr>); })}</tbody></table></div>
+    <Note>Attribution = the campaign the deal originated from. Win rate = signed ÷ (signed + lost + withdrawn). Days to sign = median days from opportunity to signature. Spend and budgets are edited on Execute; simulated-season values are assumptions.</Note>
   </Section>);
 }

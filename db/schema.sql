@@ -134,3 +134,8 @@ create table if not exists app_eval_run (
   id serial primary key, ws text, at timestamp not null default now(), suite text not null,
   passed int not null, total int not null, detail jsonb
 );
+
+-- Campaign budgets, spend to date and owner reassignment (editable on Execute; seeded for the simulated season).
+alter table app_campaign_meta add column if not exists budget_inr bigint;
+alter table app_campaign_meta add column if not exists spent_inr bigint;
+alter table app_campaign_meta add column if not exists owner_name text;

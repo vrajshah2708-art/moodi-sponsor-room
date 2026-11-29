@@ -22,7 +22,7 @@ export function getDb(): Promise<DB> {
       const d = await db();
       await migrate(d);   // idempotent: create-if-not-exists + create-or-replace functions
       const have = await d.query<{ ws: string }>("select ws from workspace");
-      for (const w of WORKSPACES) if (!have.find((h) => h.ws === w.ws)) { await seedWorkspace(d, w.ws); await seedTasks(d, w.ws); }
+      for (const w of WORKSPACES) if (!have.find((h) => h.ws === w.ws)) { await seedWorkspace(d, w.ws); await seedTasks(d, w.ws); await seedBudgets(d, w.ws); }
       return d;
     })().catch((e) => { ready = null; throw e; });
   }
@@ -56,6 +56,26 @@ const STARTER_TASKS: Record<string, [string, string, string, string, string, str
     ["Confirm GST treatment with IITB accounts", "Forward charge as a body corporate; check invoices show GST separately.", "blocked", "P2", "Dev Malhotra", "2026-12-05", null, "CBIC Notif. 07/2025-CT(R)."],
   ],
 };
+/** Simulated season budgets and spend to 29 Nov (assumptions; see README §4). */
+const STARTER_BUDGETS: Record<string, [string, number, number][]> = {
+  "moodi-2026": [
+    ["SC01", 60_000, 42_000],   // renewal decks, partner hospitality
+    ["SC02", 150_000, 118_000], // alumni meet-ups in Mumbai and Bengaluru
+    ["SC03", 300_000, 264_000], // 10% referral fee on agency-sourced cash collected
+    ["SC04", 20_000, 12_000],   // partner form, landing page
+    ["SC05", 40_000, 28_000],   // email tool and brand lists (stopped 9 Oct)
+    ["SC06", 60_000, 45_000],   // LinkedIn Sales Navigator seats
+    ["SC07", 86_000, 52_000],   // 2% gateway fee + ₹50k promotion
+    ["SC08", 15_000, 8_000],    // barter partner hospitality
+  ],
+};
+export async function seedBudgets(d: DB, ws: string) {
+  for (const [id, budget, spent] of STARTER_BUDGETS[ws] ?? [])
+    await d.query(`insert into app_campaign_meta (ws, sponsor_campaign_id, budget_inr, spent_inr) values ($1,$2,$3,$4)
+      on conflict (ws, sponsor_campaign_id) do update set budget_inr=coalesce(app_campaign_meta.budget_inr, excluded.budget_inr), spent_inr=coalesce(app_campaign_meta.spent_inr, excluded.spent_inr)`, [ws, id, budget, spent]);
+}
+export const budgets = (ws: string) => q("select * from m_campaign_budget($1)", [ws]);
+
 export async function seedTasks(d: DB, ws: string) {
   const rows = STARTER_TASKS[ws]; if (!rows) return;
   const [{ n }] = await d.query<{ n: number }>("select count(*)::int n from app_task where ws=$1", [ws]);

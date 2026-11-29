@@ -1,7 +1,7 @@
 "use client";
 import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
-import { createTask, updateTask, deleteTask, setThreshold, resetThresholds, setCampaignStatus, recordPayment, changeStage, uploadWorkbook, resetWorkspace } from "@/app/actions";
+import { createTask, updateTask, deleteTask, setThreshold, resetThresholds, setCampaignStatus, updateCampaign, recordPayment, changeStage, uploadWorkbook, resetWorkspace } from "@/app/actions";
 
 function useAct() {
   const [pending, start] = useTransition(); const [msg, setMsg] = useState<string | null>(null); const router = useRouter();
@@ -75,6 +75,19 @@ export function NewTask({ ws, owners, campaigns }: { ws: string; owners: string[
     <select name="priority" className={inp} defaultValue="P1"><option>P0</option><option>P1</option><option>P2</option></select>
     <button disabled={pending} className={btn}>Add task</button>{msg && <span className="text-[12px] text-mute">{msg}</span>}
   </form>);
+}
+
+export function CampaignEdit({ ws, id, owner, budget, spent, owners }: { ws: string; id: string; owner: string; budget: number | null; spent: number | null; owners: string[] }) {
+  const [o, setO] = useState(owner ?? ""); const [b, setB] = useState(budget == null ? "" : String(budget)); const [sp, setSp] = useState(spent == null ? "" : String(spent));
+  const { pending, msg, run } = useAct();
+  const num = (x: string) => (x.trim() === "" ? null : Math.round(Number(x.replace(/[,₹\s]/g, ""))));
+  return (<div className="flex flex-wrap items-center gap-1.5">
+    <select className={`${inp} w-[130px]`} value={o} onChange={(e) => setO(e.target.value)}>{[owner, ...owners.filter((x) => x !== owner)].map((x) => <option key={x} value={x}>{x}</option>)}</select>
+    <input className={`${inp} w-[96px] num`} placeholder="budget ₹" value={b} onChange={(e) => setB(e.target.value)} title="Budget, ₹" />
+    <input className={`${inp} w-[96px] num`} placeholder="spent ₹" value={sp} onChange={(e) => setSp(e.target.value)} title="Spent to date, ₹" />
+    <button disabled={pending} className={btn} onClick={() => run(() => updateCampaign(ws, id, { owner_name: o, budget_inr: num(b), spent_inr: num(sp) }))}>Save</button>
+    {msg && <span className="text-[12px] text-mute">{msg}</span>}
+  </div>);
 }
 
 export function CampaignStatus({ ws, id, status }: { ws: string; id: string; status: string }) {

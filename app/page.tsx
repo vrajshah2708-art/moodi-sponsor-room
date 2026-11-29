@@ -31,7 +31,7 @@ export default function Home() {
           <li>Open <b>Evals</b> to run the test suite live.</li>
         </ol>
       </section>
-      <p className="text-[13px] text-mute mt-8">Built by Vraj Shah for the RISA Labs Growth APM assignment (Challenge B). Independent case study, not affiliated with Mood Indigo or IIT Bombay. Mood Indigo 2026 data is simulated with fictional brands.</p>
+      <p className="text-[13px] text-mute mt-8">Built by Purvi Rathore (23B2163, IIT Bombay) for the RISA Labs Growth APM assignment (Challenge B). Independent case study, not affiliated with Mood Indigo or IIT Bombay. Mood Indigo 2026 data is simulated with fictional brands.</p>
     </main>
   );
 }

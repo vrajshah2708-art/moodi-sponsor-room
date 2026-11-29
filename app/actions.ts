@@ -1,7 +1,7 @@
 "use server";
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
-import { q, getDb, logChange, seedWorkspace, eventInfo } from "@/lib/data";
+import { q, getDb, logChange, seedWorkspace, seedBudgets, eventInfo } from "@/lib/data";
 
 const day = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
 
@@ -56,6 +56,19 @@ export async function setCampaignStatus(ws: string, sponsor_campaign_id: string,
   await q(`insert into app_campaign_meta (ws, sponsor_campaign_id, status, notes) values ($1,$2,$3,$4)
            on conflict (ws, sponsor_campaign_id) do update set status=excluded.status, notes=coalesce(excluded.notes, app_campaign_meta.notes)`, [ws, sponsor_campaign_id, status, notes ?? null]);
   await logChange(ws, actor, "campaign.status", { sponsor_campaign_id, status, notes });
+  revalidatePath(`/w/${ws}`, "layout");
+}
+
+export async function updateCampaign(ws: string, sponsor_campaign_id: string, f: { owner_name?: string | null; budget_inr?: number | null; spent_inr?: number | null }, actor = "user") {
+  const n = z.number().int().min(0).max(1e9).nullable().optional();
+  n.parse(f.budget_inr); n.parse(f.spent_inr);
+  const [c] = await q("select 1 from src_campaigns where ws=$1 and sponsor_campaign_id=$2", [ws, sponsor_campaign_id]);
+  if (!c) throw new Error("Unknown campaign");
+  await q(`insert into app_campaign_meta (ws, sponsor_campaign_id, owner_name, budget_inr, spent_inr) values ($1,$2,$3,$4,$5)
+           on conflict (ws, sponsor_campaign_id) do update set owner_name=coalesce(excluded.owner_name, app_campaign_meta.owner_name),
+             budget_inr=coalesce(excluded.budget_inr, app_campaign_meta.budget_inr), spent_inr=coalesce(excluded.spent_inr, app_campaign_meta.spent_inr)`,
+    [ws, sponsor_campaign_id, f.owner_name || null, f.budget_inr ?? null, f.spent_inr ?? null]);
+  await logChange(ws, actor, "campaign.update", { sponsor_campaign_id, ...f });
   revalidatePath(`/w/${ws}`, "layout");
 }
 
@@ -117,6 +130,7 @@ export async function resetWorkspace(ws: string) {
   await seedWorkspace(d, ws);
   await q("delete from app_threshold where ws=$1", [ws]);
   await q("delete from app_campaign_meta where ws=$1", [ws]);
+  await seedBudgets(await getDb(), ws);
   await logChange(ws, "user", "reset", "Reloaded the original workbook; tasks and decisions kept");
   revalidatePath(`/w/${ws}`, "layout");
 }

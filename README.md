@@ -1,13 +1,13 @@
 # Banked · Sponsor cash room for Mood Indigo 2026
 
-**RISA Labs · Associate PM, Growth · campus assignment · Vraj Shah (IIT Bombay)**
+**RISA Labs · Associate PM, Growth · campus assignment · Purvi Rathore (23B2163, IIT Bombay)**
 **Challenge B: maximise sponsorship cash collected before the festival.**
 
 | What | Where |
 |---|---|
-| README as a designed PDF | [`deck/README_Vraj_Shah_RISA_Growth_APM.pdf`](deck/README_Vraj_Shah_RISA_Growth_APM.pdf) |
-| Three-slide strategy (PDF) | [`deck/Vraj_Shah_RISA_Growth_APM_Challenge_B.pdf`](deck/Vraj_Shah_RISA_Growth_APM_Challenge_B.pdf) |
-| Live product | **LIVE_URL** (dashboard, rules, task board, embedded analyst, evals) |
+| README as a designed PDF | [`deck/README_Purvi_Rathore_23B2163_RISA_Growth_APM.pdf`](deck/README_Purvi_Rathore_23B2163_RISA_Growth_APM.pdf) |
+| Three-slide strategy (PDF) | [`deck/Purvi_Rathore_23B2163_RISA_Growth_APM_Challenge_B.pdf`](deck/Purvi_Rathore_23B2163_RISA_Growth_APM_Challenge_B.pdf) |
+| Live product | **LIVE_URL** (dashboard, rules, task board, embedded analyst, evals) · one-click deploy: [Deploy with Vercel](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fvrajshah2708-art%2Fmoodi-sponsor-room&project-name=banked-sponsor-room&repository-name=banked-sponsor-room&env=GOOGLE_GENERATIVE_AI_API_KEY&envDescription=Gemini%20API%20key%20from%20Google%20AI%20Studio%20%28powers%20the%20embedded%20analyst%29&envLink=https%3A%2F%2Faistudio.google.com%2Fapikey&products=%5B%7B%22type%22%3A%22integration%22%2C%22protocol%22%3A%22storage%22%2C%22productSlug%22%3A%22neon%22%2C%22integrationSlug%22%3A%22neon%22%7D%5D) |
 | Model behind every slide number | [`analysis/target_model.py`](analysis/target_model.py) → `analysis/target_model.json` |
 | Simulated season generator | [`analysis/sim_moodi.py`](analysis/sim_moodi.py) |
 | Independent recomputation of the supplied data | [`analysis/sponsor_metrics.py`](analysis/sponsor_metrics.py) |
@@ -107,6 +107,7 @@ Tags used everywhere (deck, app, analyst): **S** = sourced · **D** = derived fr
 | Base (all five bets on) | 75% sold at 90% of list; signatures 1 week earlier; 50% advance; invoice in 2 days; delays × 0.4; 60% of packs; 25% of barter partners top up | Each change belongs to one bet (see §6) |
 | Stretch | 85% at 95%; signatures 2 weeks earlier; delays × 0.3; 85% of packs; 40% top-ups; 97% cash share | Both titles signed by mid-October |
 | Funnel rates for core slots | Prospect → conversation 80%, → proposal 55%, → signed 50% | The supplied warm rates (89% / 64% / 96%), cut hard because MI tickets are 3–80× CampusFest's ₹93k average deal |
+| Campaign budgets (simulated season) | ₹7.3 L in total across 8 campaigns, ₹5.7 L spent by 29 Nov: alumni meet-ups, agency referral fees, tools, gateway and promotion | Bet costs below, spread over the campaigns that carry them; editable on Execute |
 | Bet costs | Warm desk ₹4.5 L (meet-ups ₹1.5 L + 10% agency fee on ~₹30 L ≈ ₹3 L) · packs ₹0.86 L (2% gateway + ₹50k promotion) · others ₹0 cash | The advance bonus is paid in unsold digital inventory |
 | Confidence | 0.7 / 0.7 / 0.6 / 0.5 / 0.4 | Judgement, stated so it can be argued with |
 | Effort (person-weeks) | 10 / 4 / 2 / 3 / 2; capacity ~36 pw spare (6 people × 16 weeks, ~60 pw spent selling and servicing) | Judgement |
@@ -251,10 +252,10 @@ Layout: a left sidebar (season switcher and the five rooms) and a top bar with a
 
 | Page | What it answers |
 |---|---|
-| **Measure** | Headline sentence (banked, signed, Day-1 forecast vs goal). Five KPI cards with progress bars: Day-1 forecast with an ~80% range, banked, owed (likely vs at risk), signed cash, core slots sold. **Cash against the goal** chart: goal (with revisions), signed, invoiced, banked, and the expected cash path to Day 1 with its band; hover and table view. **Cash funnel** in rupees with the goal tick, and brand/deal counts kept separate. **How the forecast is built**, each row tagged From records or Assumption. Campaign table with today's call. |
+| **Measure** | Headline sentence (banked, signed, Day-1 forecast vs goal). Five KPI cards with progress bars: Day-1 forecast with an ~80% range, banked, owed (likely vs at risk), signed cash, spend vs budget (₹ banked per ₹1 spent). **Cash against the goal** chart: goal (with revisions), signed, invoiced, banked, and the expected cash path to Day 1 with its band; hover and table view. **Cash funnel** in rupees with the goal tick, and brand/deal counts kept separate. **How the forecast is built**, each row tagged From records or Assumption. Campaign table with today's call. |
 | **Diagnose** | Where signed value sits (banked / likely / at risk / in-kind). Where every prospect brand ended up. Stage-by-stage heatmap per campaign against the all-campaign figure. Who pays late by segment. The receivables least likely to land. Stuck deals. What is left to sell. |
 | **Decide** | The plan's five bets with their live early signal and scale / change / stop lines. Every rule call as a card: why, value vs threshold, sample size, the move, and a "Make task" button. Editable thresholds. |
-| **Execute** | Task board (to do, doing, blocked, done) with owners, due dates, priority and evidence; new task form; campaign status (active / paused / stopped). |
+| **Execute** | Task board (to do, doing, blocked, done) with owners, due dates, priority and evidence; new task form; campaigns with owner, budget, spend to date and status (active / paused / stopped), all editable. |
 | **Data** | Record a payment, move a deal's stage, upload a workbook, reset, export; cleaning report, versioned targets, definitions, what the data cannot answer, change log. |
 | **Evals** | Run the engine checks and the live analyst questions from the browser. |
 
@@ -343,7 +344,9 @@ npm test
 | `DATABASE_URL` | Neon Postgres (persistent in production). Optional locally. |
 | `ANALYST_MODEL` | Optional, default `gemini-2.5-flash` |
 
-**Deploy (Vercel):**
+**Deploy (Vercel), one click:** [![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fvrajshah2708-art%2Fmoodi-sponsor-room&project-name=banked-sponsor-room&repository-name=banked-sponsor-room&env=GOOGLE_GENERATIVE_AI_API_KEY&envDescription=Gemini%20API%20key%20from%20Google%20AI%20Studio%20%28powers%20the%20embedded%20analyst%29&envLink=https%3A%2F%2Faistudio.google.com%2Fapikey&products=%5B%7B%22type%22%3A%22integration%22%2C%22protocol%22%3A%22storage%22%2C%22productSlug%22%3A%22neon%22%2C%22integrationSlug%22%3A%22neon%22%7D%5D). It asks for the Gemini key and adds a free Neon database.
+
+**Deploy (Vercel), by hand:**
 
 1. Import the repo.
 2. Add `GOOGLE_GENERATIVE_AI_API_KEY`.

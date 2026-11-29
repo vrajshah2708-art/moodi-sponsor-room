@@ -29,6 +29,7 @@ const VIEWS: Record<string, { sql: string; describe: string }> = {
   qualification: { sql: "select * from v_brand_qual(:ws, :d)", describe: "Latest qualification status per brand with reason and source campaign." },
   interactions: { sql: "select * from v_interactions(:ws, :d)", describe: "Outreach events (deduplicated), one row per event; is_root marks the start of an attempt." },
   targets: { sql: "select * from src_targets where ws=:ws and effective_at <= f_cut(:d) order by effective_at", describe: "Target versions effective by the day." },
+  budgets: { sql: "select * from m_campaign_budget(:ws)", describe: "Per campaign: current owner, budget, spend to date, share of budget used (null = not recorded; simulated season values are assumptions). Current, not time-travelled." },
   tasks: { sql: "select id,title,status,priority,owner_name,due_date::text,sponsor_campaign_id,brand_id,opportunity_id,source,created_at::text from app_task where ws=:ws order by id", describe: "Tasks on the Execute board (current, not time-travelled)." },
 };
 
