@@ -1,254 +1,273 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>Vraj Shah · RISA Labs Growth APM · Challenge B</title>
 <style>
-@font-face{font-family:"Plex";src:url(node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-400-normal.woff2) format("woff2");font-weight:400}
-@font-face{font-family:"Plex";src:url(node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-600-normal.woff2) format("woff2");font-weight:600}
+@font-face{font-family:PJS;src:url(node_modules/@fontsource/plus-jakarta-sans/files/plus-jakarta-sans-latin-400-normal.woff2);font-weight:400}
+@font-face{font-family:PJS;src:url(node_modules/@fontsource/plus-jakarta-sans/files/plus-jakarta-sans-latin-500-normal.woff2);font-weight:500}
+@font-face{font-family:PJS;src:url(node_modules/@fontsource/plus-jakarta-sans/files/plus-jakarta-sans-latin-600-normal.woff2);font-weight:600}
+@font-face{font-family:PJS;src:url(node_modules/@fontsource/plus-jakarta-sans/files/plus-jakarta-sans-latin-700-normal.woff2);font-weight:700}
+@font-face{font-family:PJS;src:url(node_modules/@fontsource/plus-jakarta-sans/files/plus-jakarta-sans-latin-800-normal.woff2);font-weight:800}
 @page{size:1920px 1080px;margin:0}
 *{box-sizing:border-box;margin:0;padding:0}
-:root{--paper:#f7f5f0;--ink:#1d1d1b;--mute:#6b6a66;--line:#dcd8ce;--cash:#1f6f4a;--cashbg:#e5f1ea;--risk:#b3401f;--riskbg:#f8e6df}
-body{font-family:Inter,sans-serif;color:var(--ink);background:#ccc}
-.s{width:1920px;height:1080px;background:var(--paper);position:relative;overflow:hidden;page-break-after:always;padding:34px 52px 0 52px}
-.num,.m{font-family:Plex,monospace;font-variant-numeric:tabular-nums}
-.top{display:flex;justify-content:space-between;align-items:center;font-family:Plex,monospace;font-size:15px;color:var(--mute);letter-spacing:.02em}
-.trk span{margin-left:22px}.trk b{color:var(--ink);border-bottom:3px solid var(--cash);padding-bottom:2px}
-h1{font-size:43px;line-height:1.12;font-weight:700;letter-spacing:-.015em;margin-top:16px;max-width:1800px}
-h1 .g{color:var(--cash)}h1 .r{color:var(--risk)}
-.sub{font-size:20px;color:#3a3936;margin-top:8px;line-height:1.35;max-width:1780px}
-.grid{display:grid;gap:26px;margin-top:20px}
-.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px 18px}
-.k{font-family:Plex,monospace;font-size:13.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin-bottom:6px}
-h3{font-size:21px;font-weight:700;margin-bottom:8px;line-height:1.2}
-p,li{font-size:17px;line-height:1.38}
-ul{padding-left:18px}li{margin-bottom:4px}
-.t{display:inline-block;font-family:Plex,monospace;font-size:11.5px;font-weight:600;border:1px solid #b9b5aa;border-radius:4px;padding:0 4px;color:#55544f;vertical-align:2px;margin-left:3px;background:#fff}
+:root{--navy:#151a5e;--blue:#1f4fe0;--blue2:#2563eb;--vio:#6a3fe0;--red:#b42318;--crim:#9b1c1c;--ink:#17193b;--mute:#5d6280;--bbg:#eef3ff;--bline:#c8d5f7;--rbg:#fff1f0;--rline:#f2c3bf;--gbg:#effaf4;--green:#0f7a52}
+body{font-family:PJS,Inter,sans-serif;color:var(--ink);background:#999}
+.s{width:1920px;height:1080px;background:#fff;position:relative;overflow:hidden;page-break-after:always;padding:30px 30px 0}
+.s:before{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:linear-gradient(90deg,var(--blue),var(--vio))}
+.hd{display:flex;align-items:center;gap:22px;margin-top:6px}
+.pill{background:var(--blue);color:#fff;font-weight:800;font-size:22px;letter-spacing:.04em;padding:8px 20px;border-radius:999px;white-space:nowrap}
+h1{font-size:39px;font-weight:800;color:var(--navy);letter-spacing:-.015em;line-height:1.12}
+.g{display:grid;gap:18px}
+.bar{background:var(--navy);color:#fff;font-weight:800;font-size:23px;text-align:center;border-radius:10px;padding:11px 14px}
+.bar.b{background:var(--blue2)}
+.box{border:2px solid var(--navy);border-radius:14px;padding:12px 16px}
+.cardb{background:var(--bbg);border:1.5px solid var(--bline);border-radius:14px}
+.cardr{background:var(--rbg);border:1.5px solid var(--rline);border-radius:12px}
+.stat{display:flex;align-items:center;gap:16px;padding:14px 18px}
+.circ{flex:none;width:78px;height:78px;border-radius:50%;background:var(--blue2);color:#fff;font-weight:800;display:grid;place-items:center;font-size:27px;letter-spacing:-.02em}
+.circ.v{background:var(--vio)}.circ.r{background:var(--crim)}.circ.n{background:var(--navy)}.circ.gr{background:#9aa0b8}
+.stat .t{font-size:21px;font-weight:500;line-height:1.25}
+.row{display:grid;grid-template-columns:150px 1fr;gap:16px;align-items:center;padding:11px 16px;border-bottom:1.5px solid #e3e8f6}
+.row:last-child{border-bottom:none}
+.big{font-weight:800;font-size:33px;letter-spacing:-.02em;color:var(--blue2)}
+.big.r{color:var(--red)}.big.v{color:var(--vio)}.big.n{color:var(--navy)}.big.gn{color:var(--green)}
+.row .t{font-size:19px;line-height:1.3}
+b{font-weight:800}
+.ic{flex:none;width:38px;height:38px;border-radius:10px;display:grid;place-items:center;font-weight:800;font-size:15px}
+.li{display:flex;gap:14px;align-items:flex-start;padding:7px 0}
+.li .t{font-size:19px;line-height:1.28}
+.tile{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:10px 8px;color:var(--red);font-weight:800;font-size:18.5px;line-height:1.2}
+.tile .k{font-size:22px;margin-bottom:4px}
+.dash{border:2px dashed #9aa3c4;border-radius:14px;padding:12px 18px}
+.grad{background:linear-gradient(120deg,#2448e6,#6a3fe0);color:#fff;border-radius:14px;padding:14px 20px}
+.grad h3{font-size:23px;font-weight:800;margin-bottom:5px;color:#fff}
+h3{font-size:21px;font-weight:800;color:var(--navy);margin-bottom:6px}
+.p{font-size:18.5px;line-height:1.35}
+.tag{display:inline-block;font-size:12.5px;font-weight:800;border-radius:5px;padding:0 5px;margin-left:4px;vertical-align:3px;border:1.5px solid #b6bfdc;color:#4d5578;background:#fff}
+.chip{display:inline-block;font-weight:800;font-size:17px;color:#fff;border-radius:8px;padding:4px 12px}
+.foot{position:absolute;left:30px;right:30px;bottom:12px;display:flex;justify-content:space-between;gap:30px;font-size:14px;color:var(--mute);line-height:1.35}
+.foot .r{font-weight:800;color:var(--navy);font-size:17px;white-space:nowrap;align-self:flex-end}
 table{border-collapse:collapse;width:100%}
-th{font-size:13.5px;font-family:Plex,monospace;text-transform:uppercase;letter-spacing:.04em;color:var(--mute);text-align:left;font-weight:400;padding:4px 8px;border-bottom:1px solid var(--line)}
-td{font-size:16.5px;padding:5px 8px;border-bottom:1px solid #ece9e1;vertical-align:top;line-height:1.3}
-td.n,th.n{text-align:right;white-space:nowrap}
-.foot{position:absolute;left:52px;right:52px;bottom:18px;font-size:13.5px;color:var(--mute);line-height:1.4;border-top:1px solid var(--line);padding-top:8px}
-.sowhat{background:var(--ink);color:#fff;border-radius:8px;padding:8px 18px;font-size:17.5px;line-height:1.35}
-.sowhat b{color:#9fd8b8}
-.big{font-family:Plex,monospace;font-size:34px;font-weight:600}
-.cash{color:var(--cash)}.risk{color:var(--risk)}.mute{color:var(--mute)}
-.hl{background:var(--cashbg)}
-/* funnel */
-.fn{display:flex;flex-direction:column;gap:6px}
-.fr{display:flex;align-items:center;gap:12px}
-.fb{height:40px;background:#2f2e2b;border-radius:4px;color:#fff;display:flex;align-items:center;padding:0 12px;font-family:Plex,monospace;font-size:18px;font-weight:600;white-space:nowrap}
-.fl{font-size:16px;line-height:1.25}
-.rate{font-family:Plex,monospace;font-size:14px;color:var(--mute);padding-left:6px}
-/* waterfall */
-.wf{display:flex;flex-direction:column;gap:5px}
-.wr{display:grid;grid-template-columns:250px 1fr 74px;align-items:center;gap:10px;font-size:16px}
-.bar{height:26px;position:relative}
-.bar i{position:absolute;top:0;bottom:0;background:#bdb8ab;border-radius:3px}
-.bar i.c{background:var(--cash)}.bar i.l{background:#e4c3b7}
-.pin{display:inline-flex;width:24px;height:24px;border-radius:50%;background:var(--ink);color:#fff;font-size:13px;font-weight:700;align-items:center;justify-content:center;margin-right:6px;font-family:Inter}
-.rank{font-family:Plex,monospace;font-size:26px;font-weight:600}
-.call{font-family:Plex,monospace;font-size:12px;font-weight:600;padding:1px 6px;border-radius:4px;display:inline-block}
-.sc{background:var(--cashbg);color:var(--cash)}.ch{background:#f6eed8;color:#8a5e00}.st{background:var(--riskbg);color:var(--risk)}
+th{font-size:15px;font-weight:800;color:var(--mute);text-align:left;padding:5px 8px;border-bottom:2px solid #dfe5f5;text-transform:uppercase;letter-spacing:.03em}
+td{font-size:18.5px;padding:7px 8px;border-bottom:1.5px solid #e9edf8;vertical-align:middle;line-height:1.28}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+tr.hl td{background:var(--bbg);font-weight:800}
+.wf{display:grid;grid-template-columns:150px 1fr 68px;gap:10px;align-items:center;font-size:18px;margin:5px 0}
+.wb{height:24px;position:relative}.wb i{position:absolute;top:0;bottom:0;border-radius:4px;background:var(--blue2)}
+.wb i.g{background:#a8b6de}
+.s1 .row{padding:16px 16px}.s1 .li{padding:10px 0}.s1 .tile{height:118px!important}.s1 .stat{padding:20px 18px}.s1 td{padding:9px 8px}.s1 .dash,.s1 .grad{padding:16px 20px}
+.s2 .cardb[style*='grid-template-columns:78px']{padding:17px 16px!important}.s2 .wf{margin:9px 0}.s3 td{padding:12px 8px}.s3 .stat{padding:20px 18px}.s3 .li{padding:7px 0!important}
 </style></head><body>
 
-<!-- ============ SLIDE 1 ============ -->
-<section class="s">
-  <div class="top"><div><b style="color:var(--ink)">VRAJ SHAH</b> · IIT Bombay · RISA Labs Associate PM, Growth · Challenge B: sponsorship cash collected before the fest</div>
-    <div class="trk"><b>1 How high</b><span>2 Bets</span><span>3 Signals</span></div></div>
-  <h1>Mood Indigo 2026 can bank <span class="g">₹1.74 Cr</span> of sponsor cash by Day 1, 2.5× the status quo; stretch <span class="g">₹2.46 Cr</span></h1>
-  <div class="sub">Mumbai, IIT Bombay, 21–24 Dec 2026. The target is cash received by 20 Dec, excluding GST and in-kind. Fests rarely lose sponsor money at the pitch; they lose it between the signature and the bank. Three gates set the number: <b>what can be sold → who will actually sign → what pays in time.</b></div>
+<!-- ================= SLIDE 1 ================= -->
+<section class="s s1">
+  <div class="hd"><span class="pill">1 · HOW HIGH</span><h1>Mood Indigo 2026 can bank <span style="color:var(--blue2)">₹1.74 Cr</span> of sponsor cash by Day 1, 2.5× the status quo</h1></div>
 
-  <div class="grid" style="grid-template-columns:520px 560px 1fr">
-    <!-- col 1 -->
-    <div style="display:flex;flex-direction:column;gap:14px">
-      <div class="card">
-        <div class="k">Why Mumbai, why Mood Indigo</div>
-        <ul>
-          <li><b>Buyers are local:</b> SBI, HUL and most media agencies are headquartered in Mumbai<span class="t">S</span></li>
-          <li><b>Reach to sell:</b> 1.63 lakh footfall in 2025, 78 brands on the 2025 sponsor page<span class="t">S</span></li>
-          <li><b>Open room:</b> 4 days in 2026 and no title sponsor announced by 28 Oct<span class="t">S</span></li>
-          <li><b>Excluded:</b> alcohol, tobacco and real-money gaming (ads banned by the Online Gaming Act 2025)<span class="t">S</span></li>
-        </ul>
+  <div class="g" style="grid-template-columns:560px 1fr;margin-top:18px">
+    <!-- left -->
+    <div>
+      <div class="bar">Who we sell to, and by when</div>
+      <div class="box" style="margin-top:10px;padding:8px 16px">
+        <div class="li"><div class="ic" style="background:#e7efff;color:var(--blue2)">28%</div><div class="t"><b>Fintech, internet</b> · installs, UPI · pays 30+5 d · <b>sign by 16 Nov</b></div></div>
+        <div class="li"><div class="ic" style="background:#ffe9e6;color:var(--red)">22%</div><div class="t"><b>PSU, banks</b> · accounts, CSR · pays <b style="color:var(--red)">60+15 d</b> · <b style="color:var(--red)">sign by 13 Oct</b></div></div>
+        <div class="li"><div class="ic" style="background:#e7efff;color:var(--blue2)">20%</div><div class="t"><b>FMCG, beverage</b> · sampling · pays 45+10 d · <b>sign by 30 Oct</b></div></div>
+        <div class="li"><div class="ic" style="background:#efe9ff;color:var(--vio)">18%</div><div class="t"><b>D2C, apparel</b> · trial, content · pays 21+3 d · <b>sign by 26 Nov</b></div></div>
+        <div class="li"><div class="ic" style="background:#efe9ff;color:var(--vio)">12%</div><div class="t"><b>Education, careers</b> · leads, hiring · 30+5 d · <b>sign by 16 Nov</b></div></div>
+        <div class="li"><div class="ic" style="background:#eef0f5;color:var(--mute)">✕</div><div class="t">Excluded: alcohol, tobacco, real-money gaming (ads banned, Online Gaming Act 2025)<span class="tag">S</span></div></div>
       </div>
-      <div class="card" style="padding-bottom:10px">
-        <div class="k">Who we sell to · pick = warm path + budget open + pays ≤ 45 days</div>
-        <table>
-          <tr><th>Segment</th><th>Buys for</th><th class="n">Share</th><th class="n">Pays in</th><th class="n">Sign by</th></tr>
-          <tr><td>Fintech, internet</td><td>installs, UPI</td><td class="n num">28%</td><td class="n num">30+5d</td><td class="n num">16 Nov</td></tr>
-          <tr><td>PSU, banks</td><td>accounts, CSR</td><td class="n num">22%</td><td class="n num risk">60+15d</td><td class="n num risk">13 Oct</td></tr>
-          <tr><td>FMCG, beverage</td><td>sampling</td><td class="n num">20%</td><td class="n num">45+10d</td><td class="n num">30 Oct</td></tr>
-          <tr><td>D2C, apparel</td><td>trial, content</td><td class="n num">18%</td><td class="n num">21+3d</td><td class="n num">26 Nov</td></tr>
-          <tr><td>Education, careers</td><td>leads, hiring</td><td class="n num">12%</td><td class="n num">30+5d</td><td class="n num">16 Nov</td></tr>
-        </table>
-        <p class="mute" style="font-size:14px;margin-top:6px">Terms + usual delay<span class="t">A</span> (Atradius: Indian large firms ≈ 47 days invoice to cash<span class="t">S</span>). Sign by = last day a full payment still lands before 20 Dec.</p>
+      <div style="text-align:center;color:var(--blue2);font-size:30px;line-height:1;margin:6px 0 2px">⬇</div>
+      <div style="text-align:center;color:var(--red);font-weight:800;font-size:22px;margin-bottom:8px">Why signed money misses Day 1</div>
+      <div class="g" style="grid-template-columns:repeat(3,1fr);gap:10px">
+        <div class="cardr tile" style="height:96px"><span class="k">⏱</span>PSUs pay in 75+ days</div>
+        <div class="cardr tile" style="height:96px"><span class="k">✉</span>Invoice sent a week late</div>
+        <div class="cardr tile" style="height:96px"><span class="k">❄</span>Cold outreach: 0 deals</div>
+        <div class="cardr tile" style="height:96px"><span class="k">★</span>Titles still unsold</div>
+        <div class="cardr tile" style="height:96px"><span class="k">⇄</span>In-kind is not cash</div>
+        <div class="cardr tile" style="height:96px"><span class="k">≠</span>Signed is not banked</div>
       </div>
     </div>
 
-    <!-- col 2: funnel -->
-    <div class="card">
-      <div class="k">Gate 2 · base plan funnel for the 44 core slots</div>
-      <div class="fn" style="margin-top:6px">
-        <div class="fr"><div class="fb" style="width:470px">150 warm prospects</div></div>
-        <div class="fl mute" style="font-size:14px;margin:-2px 0 2px">35 renewals · 45 alumni intros · 35 agency/creator · 35 inbound form<span class="t">A</span></div>
-        <div class="fr"><div class="fb" style="width:376px">120 conversations</div><span class="rate">80%</span></div>
-        <div class="fr"><div class="fb" style="width:250px">66 proposals</div><span class="rate">55%</span></div>
-        <div class="fr"><div class="fb" style="width:170px">33 signed</div><span class="rate">50% · avg ₹7.4 L</span></div>
-        <div class="fr"><div class="fb" style="width:170px;background:#77746c">+24 packs</div><span class="fl">self-serve, ₹75k, paid at checkout</span></div>
-        <div class="fr"><div class="fb" style="width:170px;background:#77746c">+10 top-ups</div><span class="fl">barter partners add ₹60k cash</span></div>
-        <div class="fr"><div class="fb" style="width:250px;background:var(--cash)">₹1.74 Cr banked</div><span class="fl">by 20 Dec</span></div>
+    <!-- right -->
+    <div>
+      <div class="g" style="grid-template-columns:repeat(4,1fr);gap:14px">
+        <div class="cardb stat"><div class="circ">1.74</div><div class="t"><b>₹ Cr banked</b> by 20 Dec, base</div></div>
+        <div class="cardb stat"><div class="circ n">0.71</div><div class="t">₹ Cr if <b>nothing changes</b></div></div>
+        <div class="cardb stat"><div class="circ v">2.46</div><div class="t">₹ Cr <b>stretch</b>: titles sold by mid-Oct</div></div>
+        <div class="cardb stat" style="background:var(--rbg);border-color:var(--rline)"><div class="circ r">33%</div><div class="t">of signed cash <b>lands after</b> Day 1, base</div></div>
       </div>
-      <p style="font-size:15.5px;margin-top:12px;line-height:1.35"><b>Rates:</b> CampusFest warm channels converted 89% → 64% → 96%<span class="t">D</span>; cut to 80/55/50% because Mood Indigo tickets are 3–80× its ₹93k average deal<span class="t">A</span>. <b>Cold is out:</b> 0 of 33 cold opportunities became a standing deal<span class="t">D</span>.</p>
-      <p style="font-size:15.5px;margin-top:6px;line-height:1.35"><b>Cycle:</b> warm deals signed ~10 days after the opportunity opened<span class="t">D</span>; plan 3 weeks for these tickets<span class="t">A</span>.</p><div style="margin-top:16px"><div class="k">Season clock · sign-by = last day a full payment still lands</div><div style="position:relative;height:120px;margin:4px 34px 0 6px"><div style="position:absolute;left:0;right:0;top:58px;height:3px;background:#2f2e2b"></div><div style="position:absolute;left:0%;top:52px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--ink)"></div><div style="position:absolute;left:0%;top:72px;transform:translateX(0);text-align:center;white-space:nowrap;font-size:14.5px;line-height:1.2"><span class="num" style="font-weight:600;color:var(--ink)">1 Sep</span><br>desk opens</div><div style="position:absolute;left:27.3%;top:52px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--ink)"></div><div style="position:absolute;left:27.3%;top:0px;transform:translateX(-50%);text-align:center;white-space:nowrap;font-size:14.5px;line-height:1.2"><span class="num" style="font-weight:600;color:var(--ink)">1 Oct</span><br>advance clause</div><div style="position:absolute;left:38.2%;top:52px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--risk)"></div><div style="position:absolute;left:38.2%;top:72px;transform:translateX(-50%);text-align:center;white-space:nowrap;font-size:14.5px;line-height:1.2"><span class="num" style="font-weight:600;color:var(--risk)">13 Oct</span><br>PSU sign-by</div><div style="position:absolute;left:53.6%;top:52px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--ink)"></div><div style="position:absolute;left:53.6%;top:0px;transform:translateX(-50%);text-align:center;white-space:nowrap;font-size:14.5px;line-height:1.2"><span class="num" style="font-weight:600;color:var(--ink)">30 Oct</span><br>FMCG</div><div style="position:absolute;left:69.1%;top:52px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--ink)"></div><div style="position:absolute;left:69.1%;top:72px;transform:translateX(-50%);text-align:center;white-space:nowrap;font-size:14.5px;line-height:1.2"><span class="num" style="font-weight:600;color:var(--ink)">16 Nov</span><br>fintech, edu</div><div style="position:absolute;left:78.2%;top:52px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--ink)"></div><div style="position:absolute;left:78.2%;top:0px;transform:translateX(-50%);text-align:center;white-space:nowrap;font-size:14.5px;line-height:1.2"><span class="num" style="font-weight:600;color:var(--ink)">26 Nov</span><br>D2C</div><div style="position:absolute;left:100%;top:52px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--risk)"></div><div style="position:absolute;left:100%;top:72px;transform:translateX(-100%);text-align:center;white-space:nowrap;font-size:14.5px;line-height:1.2"><span class="num" style="font-weight:600;color:var(--risk)">20 Dec</span><br>cash cut-off</div></div></div>
-    </div>
 
-    <!-- col 3: waterfall + scenarios -->
-    <div style="display:flex;flex-direction:column;gap:14px">
-      <div class="card">
-        <div class="k">Gates 1 and 3 · from list price to bank, base case (₹ lakh)</div>
-        <div class="wf" style="margin-top:6px">
-          <div class="wr"><span><b>List ceiling</b> 44 slots + 40 packs</span><div class="bar"><i style="left:0;width:100%"></i></div><span class="num n" style="text-align:right">393.5</span></div>
-          <div class="wr"><span>Core sold 75%, at 90% of list</span><div class="bar"><i class="l" style="left:70%;width:30%"></i></div><span class="num risk" style="text-align:right">−118.1</span></div>
-          <div class="wr"><span>In-kind, not cash (7%)</span><div class="bar"><i class="l" style="left:65.6%;width:4.4%"></i></div><span class="num risk" style="text-align:right">−17.2</span></div>
-          <div class="wr"><span><b>Gate 3:</b> paid after 20 Dec (33%)</span><div class="bar"><i class="l" style="left:46.2%;width:19.4%"></i></div><span class="num risk" style="text-align:right">−76.4</span></div>
-          <div class="wr"><span>Unsold packs, net of top-ups</span><div class="bar"><i class="l" style="left:44.3%;width:1.9%"></i></div><span class="num risk" style="text-align:right">−7.4</span></div>
-          <div class="wr"><span><b>Banked by Day 1</b></span><div class="bar"><i class="c" style="left:0;width:44.3%"></i></div><span class="num cash" style="text-align:right;font-weight:600">174.4</span></div>
-        </div>
-        <p class="mute" style="font-size:14px;margin-top:6px">Title ₹75 L, associate ₹35 L, 5 night titles ₹15 L, 6 co-titles ₹6 L, 5 show titles ₹5 L, 15 category ₹6 L, 11 partners ₹2.5 L. Slot types from MI 2025<span class="t">S</span>; counts for 4 days and prices<span class="t">A</span>.</p>
-      </div>
-      <div class="card" style="padding-bottom:8px">
-        <table>
-          <tr><th></th><th class="n">Status quo</th><th class="n">Base</th><th class="n">Stretch</th></tr>
-          <tr><td>Core slots sold · price realised</td><td class="n num">65% · 85%</td><td class="n num">75% · 90%</td><td class="n num">85% · 95%</td></tr>
-          <tr><td>Signed value, all</td><td class="n num">₹2.01 Cr</td><td class="n num">₹2.69 Cr</td><td class="n num">₹3.29 Cr</td></tr>
-          <tr><td>Signed core cash paid by 20 Dec</td><td class="n num risk">38%</td><td class="n num">67%</td><td class="n num">75%</td></tr>
-          <tr class="hl"><td><b>Banked by Day 1</b></td><td class="n num"><b>₹0.71 Cr</b></td><td class="n num cash"><b>₹1.74 Cr</b></td><td class="n num cash"><b>₹2.46 Cr</b></td></tr>
-        </table>
-        <p class="mute" style="font-size:14px;margin-top:6px">Status quo = cold-heavy outreach, invoice a week after signing, no advance. Stretch = both titles signed by mid-Oct, signatures 2 weeks earlier.</p>
-      </div>
-      <div class="card" style="padding:12px 16px">
-        <div class="k">Why believe the number</div>
-        <p style="font-size:15.5px;margin-bottom:5px"><b>Scale check.</b> MI's corporate sponsorship was "more than ₹1 crore" (DNA India, ≤2013)<span class="t">S</span>; at 8–10% a year that is ₹2.7–3.4 Cr now<span class="t">A</span>. Base signs ₹2.69 Cr, the low end.</p>
-        <p style="font-size:15.5px;margin-bottom:5px"><b>Signed ≠ banked.</b> In the supplied data deals were signed a median ~35 days before Day 1: on 30-day terms only 59% of signed cash lands in time, on 45-day terms 20%<span class="t">D</span>.</p>
-        <p style="font-size:15.5px"><b>Sensitivity</b> (base 1.74): prices ±25% <span class="num">1.36–2.12</span> · sell-through 65/85% <span class="num">1.54/1.95</span> · signing ±1 wk <span class="num">1.56/1.91</span> · half the advance uptake <span class="num">1.67</span> (₹ Cr).</p>
-      </div>
-    </div>
-  </div>
-
-  <div class="foot"><b>Tags:</b> S = sourced · D = derived from the supplied CampusFest 2025 sponsor dataset · A = assumption (reason in README) · every number computed in analysis/target_model.py. Prices are the weakest input: replace with MI's 2025 rate card first.
-  Sources: moodi.org 2025 sponsor feed (via monumentum.in); MI 2025 brochure; DNA India "Brands rule at IIT Bombay fest"; Atradius Payment Practices Barometer India 2019; MSMED Act s.15; CBIC Notif. 07/2025-CT(R) (GST is forward charge for a body corporate, so not festival cash); Online Gaming Act 2025 s.6.</div>
-</section>
-
-<!-- ============ SLIDE 2 ============ -->
-<section class="s">
-  <div class="top"><div><b style="color:var(--ink)">VRAJ SHAH</b> · Mood Indigo 2026 · Challenge B</div>
-    <div class="trk"><span>1 How high</span><b style="margin-left:22px">2 Bets</b><span>3 Signals</span></div></div>
-  <h1>Bet on how fast signed money arrives, not on more outreach: five bets add <span class="g">₹1.04 Cr</span>, and the top three carry 78% of it</h1>
-  <div class="sub">Ranked by <b>risked net cash by Day 1</b> = (cash it adds − cash it costs) × confidence. All five need 21 of the ~36 person-weeks left after selling and servicing, so people are not the binding constraint; <b>the calendar and senior closers' time are.</b></div>
-
-  <div class="grid" style="grid-template-columns:1fr 470px;gap:24px">
-    <div class="card" style="padding:12px 14px">
-      <table>
-        <tr><th style="width:44px">#</th><th style="width:400px">Bet · why it could work</th><th class="n" style="width:150px">+Cash by Day 1</th><th style="width:250px">Budget · people · live from</th><th style="width:260px">First test (2 weeks)</th><th>KPIs</th></tr>
-        <tr><td class="rank">1</td><td><b>Warm desk.</b> Renewals, alumni and agency intros; cold spray stopped. All 24 CampusFest wins came from warm channels; cold 0 of 33<span class="t">D</span>.</td>
-          <td class="n"><span class="num cash" style="font-size:20px;font-weight:600">+₹41.1 L</span><br><span class="num mute" style="font-size:14px">net 36.6 · conf 0.7<br>risked ₹25.6 L</span></td>
-          <td>₹4.5 L: meet-ups ₹1.5 L, 10% agency fee ₹3 L · 3 people part-time, 10 pw · 1 Sep</td><td>20 alumni asks → ≥ 8 intros booked</td><td>Intros/week, intro→proposal, win rate by channel</td></tr>
-        <tr><td class="rank">2</td><td><b>Collections desk.</b> Vendor pack (PAN, GST, bank letter) goes with the proposal; invoice in 2 days; weekly AP calls. Every day of invoice lag is a day off every deal<span class="t">A</span>.</td>
-          <td class="n"><span class="num cash" style="font-size:20px;font-weight:600">+₹23.5 L</span><br><span class="num mute" style="font-size:14px">conf 0.7<br>risked ₹16.5 L</span></td>
-          <td>₹0 · 1 person, 4 pw · 15 Oct</td><td>First 10 invoices: vendor code in hand at signature for ≥ 8</td><td>Days sign→invoice, overdue ₹, P(paid by 20 Dec)</td></tr>
-        <tr><td class="rank">3</td><td><b>Advance clause.</b> 50% on signature, with a bonus deliverable for paying by a date. Moves half of each ticket 4–8 weeks earlier; D2C and fintech accept it most<span class="t">A</span>.</td>
-          <td class="n"><span class="num cash" style="font-size:20px;font-weight:600">+₹16.4 L</span><br><span class="num mute" style="font-size:14px">conf 0.6<br>risked ₹9.9 L</span></td>
-          <td>₹0 cash: bonus is unsold digital inventory · 2 pw · 1 Oct</td><td>Offer in next 5 contracts → ≥ 2 accept</td><td>Acceptance %, days to sign (guardrail)</td></tr>
-        <tr><td class="rank">4</td><td><b>Self-serve packs.</b> 40 stall, sampling and digital packs at ₹75k, paid by link. Startups and D2C sign small and fast; no receivable to chase<span class="t">A</span>.</td>
-          <td class="n"><span class="num cash" style="font-size:20px;font-weight:600">+₹18.0 L</span><br><span class="num mute" style="font-size:14px">net 17.1 · conf 0.5<br>risked ₹8.6 L</span></td>
-          <td>₹0.9 L: 2% gateway, ₹50k promotion · 3 pw · 1 Nov</td><td>10 packs live → ≥ 4 sold</td><td>Packs/week, page→pay %, core deals downgraded</td></tr>
-        <tr><td class="rank mute">5</td><td><b>Barter top-ups.</b> Ask media and food partners for a ₹60k cash component alongside goods.</td>
-          <td class="n"><span class="num" style="font-size:20px;font-weight:600">+₹4.8 L</span><br><span class="num mute" style="font-size:14px">conf 0.4<br>risked ₹1.9 L</span></td>
-          <td>₹0 · 2 pw · 20 Sep</td><td>Ask 10 partners → ≥ 2 yes</td><td>Acceptance %, partners lost</td></tr>
-      </table>
-      <p class="mute" style="font-size:14px;margin-top:8px">+Cash = each bet's fair share of the extra cash: its average gain over all 120 orders of switching the five bets on (Shapley value), so overlap is split and the five add up to ₹1.04 Cr. Costs<span class="t">A</span>. pw = person-weeks.</p>
-      <table style="margin-top:8px;width:auto">
-        <tr><th style="width:260px">Score sheet</th><th class="n" style="width:110px">1 Warm</th><th class="n" style="width:110px">2 Collect</th><th class="n" style="width:110px">3 Advance</th><th class="n" style="width:110px">4 Packs</th><th class="n" style="width:110px">5 Top-ups</th><th style="width:360px"></th></tr>
-        <tr><td>Effort, person-weeks</td><td class="n num">10</td><td class="n num">4</td><td class="n num">2</td><td class="n num">3</td><td class="n num">2</td><td rowspan="2" class="mute" style="font-size:14.5px;line-height:1.3;border-bottom:none;padding-left:18px">Efficiency sets the start order, not the rank: the advance clause and collections go live first because they are cheap; the warm desk starts on day 1 because intros take weeks.</td></tr>
-        <tr><td>Risked ₹ lakh per person-week</td><td class="n num">2.6</td><td class="n num">4.1</td><td class="n num cash">4.9</td><td class="n num">2.9</td><td class="n num risk">1.0</td></tr>
-      </table>
-    </div>
-
-    <div style="display:flex;flex-direction:column;gap:14px">
-      <div class="card">
-        <div class="k">Status quo to base, ₹ lakh banked by Day 1</div>
-        <div class="wf" style="margin-top:4px">
-          <div class="wr" style="grid-template-columns:150px 1fr 64px"><span>Status quo</span><div class="bar"><i style="left:0%;width:40.5%"></i></div><span class="num " style="text-align:right">70.6</span></div>
-          <div class="wr" style="grid-template-columns:150px 1fr 64px"><span>1 Warm desk</span><div class="bar"><i class="c" style="left:40.5%;width:23.6%"></i></div><span class="num cash" style="text-align:right">+41.1</span></div>
-          <div class="wr" style="grid-template-columns:150px 1fr 64px"><span>2 Collections</span><div class="bar"><i class="c" style="left:64.1%;width:13.5%"></i></div><span class="num cash" style="text-align:right">+23.5</span></div>
-          <div class="wr" style="grid-template-columns:150px 1fr 64px"><span>3 Advance</span><div class="bar"><i class="c" style="left:77.6%;width:9.4%"></i></div><span class="num cash" style="text-align:right">+16.4</span></div>
-          <div class="wr" style="grid-template-columns:150px 1fr 64px"><span>4 Packs</span><div class="bar"><i class="c" style="left:87.0%;width:10.3%"></i></div><span class="num cash" style="text-align:right">+18.0</span></div>
-          <div class="wr" style="grid-template-columns:150px 1fr 64px"><span>5 Top-ups</span><div class="bar"><i class="c" style="left:97.3%;width:2.7%"></i></div><span class="num cash" style="text-align:right">+4.8</span></div>
-          <div class="wr" style="grid-template-columns:150px 1fr 64px"><span><b>Base</b></span><div class="bar"><i class="c" style="left:0%;width:100%"></i></div><span class="num cash" style="text-align:right;font-weight:600">174.4</span></div>
+      <div class="g" style="grid-template-columns:1fr 1fr;margin-top:16px;gap:16px">
+        <div>
+          <div class="bar">From list price to bank, base (₹ lakh)</div>
+          <div class="box" style="margin-top:10px;padding:2px 4px">
+            <div class="row"><span class="big n">393.5</span><span class="t"><b>List ceiling:</b> 44 core slots + 40 self-serve packs<span class="tag">A</span></span></div>
+            <div class="row"><span class="big r">−118.1</span><span class="t">Gate 1: <b>75% of slots sold</b> at 90% of list → ₹245 L signed</span></div>
+            <div class="row"><span class="big r">−17.2</span><span class="t"><b>In-kind</b>, not cash (7%)</span></div>
+            <div class="row"><span class="big r">−76.4</span><span class="t">Gate 3: <b>paid after 20 Dec</b>; only 66.5% of signed cash lands in time</span></div>
+            <div class="row"><span class="big r">−7.4</span><span class="t">Unsold packs, net of barter top-ups</span></div>
+            <div class="row" style="background:var(--bbg);border-radius:0 0 10px 10px"><span class="big">174.4</span><span class="t"><b>Banked by Day 1</b></span></div>
           </div>
+        </div>
+        <div>
+          <div class="bar b">Gate 2: the warm funnel that fills 33 slots</div>
+          <div class="cardb" style="margin-top:10px;padding:12px 16px">
+            <table>
+              <tr><td><b>150</b> warm prospects</td><td class="mute" style="font-size:16px;color:var(--mute)">35 renewals · 45 alumni · 35 agency · 35 inbound<span class="tag">A</span></td></tr>
+              <tr><td><b>120</b> conversations</td><td class="n" style="color:var(--blue2);font-weight:800">80%</td></tr>
+              <tr><td><b>66</b> proposals</td><td class="n" style="color:var(--blue2);font-weight:800">55%</td></tr>
+              <tr><td><b>33</b> signed, avg ₹7.4 L</td><td class="n" style="color:var(--blue2);font-weight:800">50%</td></tr>
+              <tr><td colspan="2" style="font-size:17px">+ 24 packs at ₹75k paid at checkout · + 10 barter top-ups</td></tr>
+            </table>
+            <p class="p" style="font-size:16.5px;margin-top:8px">CampusFest warm channels converted 89% / 64% / 96%<span class="tag">D</span>, cut hard for 3–80× bigger tickets. <b>Cold: 0 of 33</b> deals stood<span class="tag">D</span>.</p>
+          </div>
+          <table style="margin-top:12px">
+            <tr><th></th><th class="n">Status quo</th><th class="n">Base</th><th class="n">Stretch</th></tr>
+            <tr><td>Sold · price realised</td><td class="n">65% · 85%</td><td class="n">75% · 90%</td><td class="n">85% · 95%</td></tr>
+            <tr><td>Signed value</td><td class="n">₹2.01 Cr</td><td class="n">₹2.69 Cr</td><td class="n">₹3.29 Cr</td></tr>
+            <tr class="hl"><td>Banked by Day 1</td><td class="n">₹0.71 Cr</td><td class="n" style="color:var(--blue2)">₹1.74 Cr</td><td class="n" style="color:var(--vio)">₹2.46 Cr</td></tr>
+          </table>
+        </div>
       </div>
-      <div class="card">
-        <div class="k">Dependencies and overlap</div>
-        <p style="font-size:16px">Collections and the advance overlap: both pull payment earlier, so each is worth less once the other is on (advance alone ₹17.9 L, share ₹16.4 L). The warm desk gains from both because they speed up the deals it signs. Packs compete with core slots for D2C budgets, so <b>no core proposal may be downgraded to a pack</b>.</p>
-      </div>
-      <div class="card">
-        <div class="k">Deliberate choices</div>
-        <p style="font-size:16px;margin-bottom:5px"><b class="cash">Double down: 1, 2, 3.</b> The cash engine, ₹81 L of ₹1.04 Cr; all live by mid-Oct, before most signatures (PSU sign-by 13 Oct).</p>
-        <p style="font-size:16px;margin-bottom:5px"><b>Test with a cap: 4.</b> 40 packs, stop rule on slide 3.</p>
-        <p style="font-size:16px"><b class="risk">Deprioritise: 5.</b> Ask only inside renewal calls; pushing risks the food and media goods that run the fest.</p>
+
+      <div class="g" style="grid-template-columns:1.25fr 1fr;margin-top:14px;gap:16px">
+        <div class="dash">
+          <h3>Why believe the number</h3>
+          <p class="p" style="font-size:17px">• MI corporate sponsorship was <b>">₹1 crore"</b> (DNA India, ≤2013)<span class="tag">S</span>; at 8–10% a year that is ₹2.7–3.4 Cr today. Base signs ₹2.69 Cr.<br>
+          • In the supplied data, deals signed a median ~35 days out: on 30-day terms only <b>59%</b> of signed cash lands in time<span class="tag">D</span>.<br>
+          • Sensitivity: prices ±25% → <b>₹1.36–2.12 Cr</b>; signing ±1 week → ₹1.56–1.91 Cr.</p>
+        </div>
+        <div class="grad">
+          <h3>The thesis</h3>
+          <p style="font-size:20.5px;line-height:1.35">“Fests don't lose sponsor money at the pitch. They lose it <b>between the signature and the bank</b>.” Three gates set the number: what can be sold, who will sign, what pays in time.</p>
+        </div>
       </div>
     </div>
   </div>
 
-  <div class="card" style="margin-top:10px;padding:9px 16px">
-    <p style="font-size:16.5px"><b class="risk">Rejected:</b>
-      <b>Cold email and LinkedIn spray</b>: 224 CampusFest emails → 0 standing deals and 7 opt-outs<span class="t">D</span>. ·
-      <b>Early-bird discounts</b>: cut price on the biggest line; the advance clause gets the timing without the discount. ·
-      <b>Invoice discounting</b>: costs a fee, needs institute sign-off, adds no sponsor<span class="t">A</span>. ·
-      <b>More barter partners</b>: no cash by definition.</p>
-  </div>
-
-  <div class="foot">Confidence and effort are judgement calls<span class="t">A</span>, stated so they can be argued with; changing any of them re-ranks the table in analysis/target_model.py. Capacity: 6 people × 16 weeks = 96 pw, ~60 for selling and servicing<span class="t">A</span>. Bet costs (₹5.4 L) are paid from the fest budget: net of them the base is ₹1.69 Cr.</div>
+  <div class="foot"><div>IIT Bombay · Challenge B: sponsorship cash collected before the fest · Mood Indigo 2026, 21–24 Dec, Mumbai. S = sourced · D = derived from the supplied CampusFest data · A = assumption (README §4). Sources: moodi.org 2025 sponsor feed; MI 2025 brochure; DNA India; Atradius 2019; MSMED Act s.15; CBIC 07/2025-CT(R). Model: analysis/target_model.py</div><div class="r">Vraj Shah · RISA Labs Growth APM 2026-27 · 1 / 3</div></div>
 </section>
 
-<!-- ============ SLIDE 3 ============ -->
-<section class="s">
-  <div class="top"><div><b style="color:var(--ink)">VRAJ SHAH</b> · Mood Indigo 2026 · Challenge B</div>
-    <div class="trk"><span>1 How high</span><span>2 Bets</span><b style="margin-left:22px">3 Signals</b></div></div>
-  <h1>Every bet has a weekly signal and pre-agreed lines to scale, change or stop; on 29 Nov the room shows a <span class="r">₹20.7 L gap</span> and the deal that closes it</h1>
+<!-- ================= SLIDE 2 ================= -->
+<section class="s s2">
+  <div class="hd"><span class="pill">2 · BETS</span><h1>Five bets add <span style="color:var(--blue2)">₹1.04 Cr</span>; double down on the three that make signed money arrive sooner</h1></div>
 
-  <div class="grid" style="grid-template-columns:1080px 1fr;gap:24px;margin-top:12px">
-    <div style="display:flex;flex-direction:column;gap:12px">
-      <div class="card" style="padding:10px 12px">
-        <table>
-          <tr><th style="width:150px">Bet</th><th style="width:220px">Critical variable · risk</th><th style="width:150px">Early signal</th><th><span class="call sc">SCALE</span></th><th><span class="call ch">CHANGE</span></th><th><span class="call st">STOP</span></th></tr>
-          <tr><td><b>1 Warm desk</b></td><td>Intros/week · alumni may not close big tickets</td><td>≥ 8 intros/wk by week 3</td><td>Win rate ≥ 50% on ≥ 5 closed → more owner hours</td><td>&lt; 5 intros/wk for 2 wks → add past-partner referrals</td><td>Channel: ≥ 5 opps, 0 signed, ≥ 2 stuck &gt; 14 d; or opt-outs &gt; 5%</td></tr>
-          <tr><td><b>2 Collections</b></td><td>Days to cash · PSU slippage</td><td>Vendor code at signature ≥ 80%</td><td>Always on</td><td>P(paid by 20 Dec) &lt; 0.5 on ≥ ₹2 L → ask advance, escalate to AP</td><td>Never stopped; overdue &gt; 7 d → daily chase</td></tr>
-          <tr><td><b>3 Advance</b></td><td>Acceptance · may slow signing</td><td>≥ 2 of first 5 accept</td><td>≥ 40% accept → default clause</td><td>&lt; 20% → 30% advance or bigger bonus</td><td>Days to sign +5, or 2 deals lost over it → drop for that segment</td></tr>
-          <tr><td><b>4 Packs</b></td><td>Packs/week · cannibalisation</td><td>≥ 4 sold in 2 wks</td><td>Sold out → +20 packs</td><td>Page→pay &lt; 2% → fix price or page</td><td>&lt; 5 sold in 2 wks, or 1 core deal downgraded</td></tr>
-          <tr><td><b>5 Top-ups</b></td><td>Acceptance · partners walk</td><td>≥ 2 of first 10 asks</td><td>≥ 30% → ask all</td><td>—</td><td>&lt; 10%, or 1 partner walks</td></tr>
-          <tr class="hl"><td><b>Whole plan</b></td><td>Day-1 cash forecast vs goal</td><td>Forecast weekly</td><td colspan="3">Forecast &lt; 95% of goal → <b>ALERT</b> on every page; close the gap with deals that can still pay before Day 1</td></tr>
-        </table>
+  <div class="g" style="grid-template-columns:1fr 560px;margin-top:18px">
+    <div>
+      <div class="bar">Ranked by risked net cash by Day 1 = (cash it adds − cash it costs) × confidence</div>
+      <div style="margin-top:10px;display:flex;flex-direction:column;gap:10px">
+        <!-- bet rows -->
+        <div class="cardb" style="display:grid;grid-template-columns:78px 1fr 160px 330px;gap:16px;align-items:center;padding:12px 16px">
+          <div class="circ" style="width:66px;height:66px">1</div>
+          <div><div style="font-size:22px;font-weight:800;color:var(--navy)">Warm desk</div><div class="p" style="font-size:17.5px">Renewals, alumni and agency intros; cold spray stopped. All 24 CampusFest wins were warm; cold 0 of 33<span class="tag">D</span>.</div></div>
+          <div style="text-align:right"><div class="big">+₹41.1 L</div><div style="font-size:14.5px;color:var(--mute)">risked ₹25.6 L · conf 0.7</div></div>
+          <div style="font-size:16px;line-height:1.35"><b>₹4.5 L</b> (meet-ups, 10% agency fee) · 3 people part-time, 10 pw · from 1 Sep<br><b>Test:</b> 20 alumni asks → ≥ 8 intros in 2 wks</div>
+        </div>
+        <div class="cardb" style="display:grid;grid-template-columns:78px 1fr 160px 330px;gap:16px;align-items:center;padding:12px 16px">
+          <div class="circ" style="width:66px;height:66px">2</div>
+          <div><div style="font-size:22px;font-weight:800;color:var(--navy)">Collections desk</div><div class="p" style="font-size:17.5px">Vendor pack (PAN, GST, bank letter) goes with the proposal; invoice in 2 days; weekly AP calls.</div></div>
+          <div style="text-align:right"><div class="big">+₹23.5 L</div><div style="font-size:14.5px;color:var(--mute)">risked ₹16.5 L · conf 0.7</div></div>
+          <div style="font-size:16px;line-height:1.35"><b>₹0</b> · 1 person, 4 pw · from 15 Oct<br><b>Test:</b> vendor code at signature on ≥ 8 of first 10 invoices</div>
+        </div>
+        <div class="cardb" style="display:grid;grid-template-columns:78px 1fr 160px 330px;gap:16px;align-items:center;padding:12px 16px">
+          <div class="circ" style="width:66px;height:66px">3</div>
+          <div><div style="font-size:22px;font-weight:800;color:var(--navy)">Advance clause</div><div class="p" style="font-size:17.5px">50% on signature, with a bonus deliverable for paying by a date. D2C and fintech accept it most<span class="tag">A</span>.</div></div>
+          <div style="text-align:right"><div class="big">+₹16.4 L</div><div style="font-size:14.5px;color:var(--mute)">risked ₹9.9 L · conf 0.6</div></div>
+          <div style="font-size:16px;line-height:1.35"><b>₹0 cash</b> (bonus = unsold digital inventory) · 2 pw · 1 Oct<br><b>Test:</b> offer in next 5 contracts → ≥ 2 accept</div>
+        </div>
+        <div class="cardb" style="display:grid;grid-template-columns:78px 1fr 160px 330px;gap:16px;align-items:center;padding:12px 16px;background:#f4f0ff;border-color:#d8cdf6">
+          <div class="circ v" style="width:66px;height:66px">4</div>
+          <div><div style="font-size:22px;font-weight:800;color:var(--navy)">Self-serve packs</div><div class="p" style="font-size:17.5px">40 stall, sampling and digital packs at ₹75k, paid by link. Small, fast, no receivable<span class="tag">A</span>.</div></div>
+          <div style="text-align:right"><div class="big v">+₹18.0 L</div><div style="font-size:14.5px;color:var(--mute)">risked ₹8.6 L · conf 0.5</div></div>
+          <div style="font-size:16px;line-height:1.35"><b>₹0.9 L</b> (2% gateway, promo) · 3 pw · 1 Nov<br><b>Test:</b> 10 packs live → ≥ 4 sold in 2 wks</div>
+        </div>
+        <div class="cardb" style="display:grid;grid-template-columns:78px 1fr 160px 330px;gap:16px;align-items:center;padding:12px 16px;background:#f5f6f9;border-color:#dde0ea">
+          <div class="circ gr" style="width:66px;height:66px">5</div>
+          <div><div style="font-size:22px;font-weight:800;color:var(--navy)">Barter top-ups</div><div class="p" style="font-size:17.5px">Ask media and food partners for a ₹60k cash component alongside goods.</div></div>
+          <div style="text-align:right"><div class="big" style="color:#7d849e">+₹4.8 L</div><div style="font-size:14.5px;color:var(--mute)">risked ₹1.9 L · conf 0.4</div></div>
+          <div style="font-size:16px;line-height:1.35"><b>₹0</b> · 2 pw · 20 Sep<br><b>Test:</b> ask 10 partners → ≥ 2 say yes</div>
+        </div>
       </div>
-      <div class="grid" style="grid-template-columns:1fr 1fr;gap:12px;margin-top:0">
-        <div class="card" style="padding:12px 16px"><div class="k">Backtest on the supplied data</div><p style="font-size:16px">The stop rule fires on <b>all 3 cold channels between 18 and 24 Feb</b>, ~7 weeks before CampusFest. <b>190 of 322</b> cold attempts (59%) were sent after it<span class="t">D</span>: hours a warm desk would have had back.</p></div>
-        <div class="card" style="padding:12px 16px"><div class="k">Replay of the simulated MI season</div><p style="font-size:16px">The opt-out rule stopped Cold Brand Email on <b>9 Oct</b> (6 of 72 brands opted out); 259 cold attempts all season, <b>0 signed</b><span class="t">SIM</span>. Warm channels signed 76 deals.</p></div>
+      <p style="font-size:15px;color:var(--mute);margin-top:8px">+₹ = each bet's Shapley share: its average extra cash over all 120 orders of switching the five on, so overlap is split fairly and the five add up to ₹1.04 Cr. Costs, confidence and effort<span class="tag">A</span>. pw = person-weeks.</p>
+      <div class="g" style="grid-template-columns:repeat(3,1fr);gap:14px;margin-top:12px">
+        <div class="cardb stat"><div class="circ">78%</div><div class="t" style="font-size:19px">of the uplift comes from <b>bets 1–3</b>, all cash-timing or warm-supply moves</div></div>
+        <div class="cardb stat"><div class="circ n">21</div><div class="t" style="font-size:19px">of ~36 spare <b>person-weeks</b> used; the calendar binds first</div></div>
+        <div class="cardb stat" style="background:var(--rbg);border-color:var(--rline)"><div class="circ r">0</div><div class="t" style="font-size:19px">hours left on <b>cold outreach</b> after the stop rule fires</div></div>
       </div>
-      <div class="card" style="padding:10px 14px"><div class="k">Where each signal lives in the app</div><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px 18px"><p style="font-size:15.5px"><b>Cash room</b> · <span class="mute">forecast vs goal, pace alert</span></p><p style="font-size:15.5px"><b>Pipeline</b> · <span class="mute">warm vs cold, stuck deals</span></p><p style="font-size:15.5px"><b>Receivables</b> · <span class="mute">P(paid by 20 Dec) per invoice</span></p><p style="font-size:15.5px"><b>Inventory</b> · <span class="mute">slots sold, unsold, at what price</span></p><p style="font-size:15.5px"><b>Decide</b> · <span class="mute">the rules above, editable</span></p><p style="font-size:15.5px"><b>Execute</b> · <span class="mute">tasks, owners, due dates, campaigns</span></p></div></div>
-      <div class="sowhat">Thresholds are editable in the app and every page recomputes; the rules are deterministic, so the same data and thresholds always give the same calls. <b>The AI never decides; it reads, calculates and proposes, and a person confirms.</b></div>
     </div>
 
-    <div style="display:flex;flex-direction:column;gap:12px">
-      <div class="card" style="padding:10px">
-        <div class="k" style="padding-left:4px">Sponsor Cash Room · Mood Indigo replay · as of 29 Nov<span class="t">SIM</span></div>
-        <img src="crop_room.png" style="width:100%;border-radius:6px;border:1px solid var(--line)">
+    <div style="display:flex;flex-direction:column;gap:14px">
+      <div>
+        <div class="bar b">Status quo → base, ₹ lakh banked by Day 1</div>
+        <div class="cardb" style="margin-top:10px;padding:10px 16px">
+          <div class="wf"><span>Status quo</span><div class="wb"><i class="g" style="left:0;width:40.5%"></i></div><b style="text-align:right">70.6</b></div>
+          <div class="wf"><span>1 Warm desk</span><div class="wb"><i style="left:40.5%;width:23.6%"></i></div><b style="text-align:right;color:var(--blue2)">+41.1</b></div>
+          <div class="wf"><span>2 Collections</span><div class="wb"><i style="left:64.1%;width:13.5%"></i></div><b style="text-align:right;color:var(--blue2)">+23.5</b></div>
+          <div class="wf"><span>3 Advance</span><div class="wb"><i style="left:77.6%;width:9.4%"></i></div><b style="text-align:right;color:var(--blue2)">+16.4</b></div>
+          <div class="wf"><span>4 Packs</span><div class="wb"><i style="left:87%;width:10.3%;background:var(--vio)"></i></div><b style="text-align:right;color:var(--vio)">+18.0</b></div>
+          <div class="wf"><span>5 Top-ups</span><div class="wb"><i class="g" style="left:97.3%;width:2.7%"></i></div><b style="text-align:right">+4.8</b></div>
+          <div class="wf"><b>Base</b><div class="wb"><i style="left:0;width:100%;background:var(--navy)"></i></div><b style="text-align:right">174.4</b></div>
+        </div>
       </div>
-      <div class="card" style="padding:12px 16px">
-        <div class="k">One workflow with the embedded analyst (tool calls on live data)</div>
-        <p style="font-size:15.5px;margin-bottom:5px"><span class="pin">1</span><b>"Why will we miss the goal?"</b> Forecast ₹1.53 Cr vs ₹1.74 Cr; ₹38 L owed is unlikely before Day 1; the Indus Play title (₹65 L) has sat in negotiation 17 days.</p>
-        <p style="font-size:15.5px;margin-bottom:5px"><span class="pin">2</span><b>"What if it signs on 3 Dec?"</b> Normal terms: <b class="risk">+₹0</b> by Day 1. With a 50% advance: <b class="cash">+₹32.5 L → ₹1.86 Cr</b>, above goal.</p>
-        <p style="font-size:15.5px;margin-bottom:5px"><span class="pin">3</span>Proposes the task "Close Indus Play with 50% advance by 3 Dec" → <b>Confirm</b> → task on the Execute board, change logged.</p>
-        <p style="font-size:15.5px"><span class="pin">4</span><b>"How much cash did CampusFest collect?"</b> "The data can't say: there are no payment records. ₹20.0 L is reported confirmed cash value, not money received."</p>
+      <div class="box" style="padding:12px 16px">
+        <h3>Deliberate choices</h3>
+        <div class="li" style="padding:4px 0"><span class="chip" style="background:var(--blue2);flex:none">DOUBLE DOWN</span><span class="t" style="font-size:17.5px"><b>1, 2, 3</b>: ₹81 L of ₹1.04 Cr; live by mid-Oct, before PSU sign-by</span></div>
+        <div class="li" style="padding:4px 0"><span class="chip" style="background:var(--vio);flex:none">TEST, CAPPED</span><span class="t" style="font-size:17.5px"><b>4</b>: 40 packs; no core deal may downgrade to a pack</span></div>
+        <div class="li" style="padding:4px 0"><span class="chip" style="background:#7d849e;flex:none">DEPRIORITISE</span><span class="t" style="font-size:17.5px"><b>5</b>: ask only in renewal calls; protects the goods that run the fest</span></div>
+      </div>
+      <div class="cardr" style="padding:12px 16px">
+        <h3 style="color:var(--red)">Rejected</h3>
+        <p class="p" style="font-size:17px"><b>Cold email, LinkedIn spray:</b> 224 emails → 0 deals, 7 opt-outs<span class="tag">D</span> · <b>Early-bird discounts:</b> the advance gets timing without a price cut · <b>Invoice discounting:</b> fee + institute sign-off, no new sponsor · <b>More barter:</b> no cash</p>
+      </div>
+      <div class="dash" style="padding:10px 16px">
+        <h3 style="font-size:19px">Constraints</h3>
+        <p class="p" style="font-size:16.5px">All five need <b>21 of ~36</b> spare person-weeks, so people do not bind; <b>the calendar and senior closers' time do</b>. Collections and advance overlap (advance alone ₹17.9 L, share ₹16.4 L). Bet costs ₹5.4 L: net base ₹1.69 Cr.</p>
       </div>
     </div>
   </div>
-  <div class="foot">SIM = simulated season with fictional brands (1 Sep → 29 Nov 2026), built on the slide 1 assumptions. Live product: the dashboard, scale/change/stop rules, task board and analyst on the supplied CampusFest data and on the simulation; link and method in the README. Forecast = cash received + each unpaid amount × its chance of landing by 20 Dec.</div>
+
+  <div class="foot"><div>Ranks re-run in analysis/target_model.py when any cost, confidence or effort changes. Capacity: 6 people × 16 weeks = 96 pw, ~60 for selling and servicing<span class="tag">A</span>.</div><div class="r">Vraj Shah · RISA Labs Growth APM 2026-27 · 2 / 3</div></div>
+</section>
+
+<!-- ================= SLIDE 3 ================= -->
+<section class="s s3">
+  <div class="hd"><span class="pill">3 · SIGNALS</span><h1>Each bet has a weekly signal and scale / change / stop lines; on 29 Nov the room shows a <span style="color:var(--red)">₹20.7 L gap</span> and how to close it</h1></div>
+
+  <div class="g" style="grid-template-columns:1040px 1fr;margin-top:18px">
+    <div style="display:flex;flex-direction:column;gap:14px">
+      <div>
+        <div class="bar">Scale, change or stop: pre-agreed lines per bet</div>
+        <div class="box" style="margin-top:10px;padding:4px 10px">
+          <table>
+            <tr><th style="width:150px">Bet</th><th style="width:190px">Early signal</th><th><span class="chip" style="background:var(--green);font-size:14px">SCALE</span></th><th><span class="chip" style="background:#c27c00;font-size:14px">CHANGE</span></th><th><span class="chip" style="background:var(--red);font-size:14px">STOP</span></th></tr>
+            <tr><td><b>1 Warm desk</b></td><td>≥ 8 intros/wk by wk 3</td><td>Win ≥ 50% on ≥ 5 closed → more hours</td><td>&lt; 5 intros/wk for 2 wks → past-partner referrals</td><td>≥ 5 deals, 0 signed, ≥ 2 stuck 14 d; opt-outs &gt; 5%</td></tr>
+            <tr><td><b>2 Collections</b></td><td>Vendor code at signature ≥ 80%</td><td>Always on</td><td>Chance by Day 1 &lt; 50% on ≥ ₹2 L → advance / AP</td><td>Never; overdue &gt; 7 d → daily chase</td></tr>
+            <tr><td><b>3 Advance</b></td><td>≥ 2 of first 5 accept</td><td>≥ 40% → default clause</td><td>&lt; 20% → 30% or bigger bonus</td><td>Signing +5 d → drop for that segment</td></tr>
+            <tr><td><b>4 Packs</b></td><td>≥ 4 sold in 2 wks</td><td>Sold out → +20 packs</td><td>Page → pay &lt; 2% → fix page</td><td>&lt; 5 in 2 wks or a core downgrade</td></tr>
+            <tr><td><b>5 Top-ups</b></td><td>≥ 2 of first 10</td><td>≥ 30% → ask all</td><td>—</td><td>&lt; 10%, or a partner walks</td></tr>
+            <tr class="hl"><td>Whole plan</td><td>Day-1 forecast</td><td colspan="3">Forecast &lt; 95% of goal → <b style="color:var(--red)">ALERT</b> on every page; close it with deals that can still pay before Day 1</td></tr>
+          </table>
+        </div>
+      </div>
+      <div class="g" style="grid-template-columns:1fr 1fr;gap:14px">
+        <div class="cardb stat"><div class="circ">7 wk</div><div class="t" style="font-size:18.5px"><b>Backtest, supplied data:</b> the stop rule fires on all 3 cold channels 18–24 Feb; <b>190 of 322</b> cold attempts came after it<span class="tag">D</span></div></div>
+        <div class="cardb stat"><div class="circ v">9 Oct</div><div class="t" style="font-size:18.5px"><b>Replay, simulated MI:</b> the opt-out rule stops Cold Brand Email (6 of 72 opted out); cold ends at <b>259 attempts, 0 signed</b><span class="tag">SIM</span></div></div>
+      </div>
+      <div class="grad"><h3>Rules decide, the AI proposes, a person confirms</h3><p style="font-size:19px;line-height:1.35">Thresholds are editable in the app and every page recomputes. Same records and thresholds always give the same calls; the analyst reads, calculates and proposes, and nothing is written until someone presses Confirm.</p></div>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:14px">
+      <div>
+        <div class="bar b">The live room: Mood Indigo replay, 29 Nov<span class="tag" style="vertical-align:2px">SIM</span></div>
+        <img src="crop_measure.png" style="width:100%;margin-top:10px;border:1.5px solid var(--bline);border-radius:12px">
+      </div>
+      <div class="box" style="padding:10px 16px">
+        <h3>One workflow with the analyst, on live data</h3>
+        <div class="li" style="padding:4px 0"><div class="circ" style="width:34px;height:34px;font-size:16px">1</div><div class="t" style="font-size:17px"><b>“Why will we miss the goal?”</b> Forecast ₹1.53 Cr vs ₹1.74 Cr; ₹38 L owed won't land; the Indus Play title (₹65 L) has sat 17 days.</div></div>
+        <div class="li" style="padding:4px 0"><div class="circ" style="width:34px;height:34px;font-size:16px">2</div><div class="t" style="font-size:17px"><b>“What if it signs on 3 Dec?”</b> Normal terms: <b style="color:var(--red)">+₹0</b> by Day 1. With a 50% advance: <b style="color:var(--green)">+₹32.5 L → ₹1.86 Cr</b>.</div></div>
+        <div class="li" style="padding:4px 0"><div class="circ" style="width:34px;height:34px;font-size:16px">3</div><div class="t" style="font-size:17px">Proposes “Close Indus Play with 50% advance by 3 Dec” → <b>Confirm</b> → on the board, logged.</div></div>
+        <div class="li" style="padding:4px 0"><div class="circ r" style="width:34px;height:34px;font-size:16px">4</div><div class="t" style="font-size:17px"><b>“Cash collected at CampusFest?”</b> “The data can't say: no payment records.”</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="foot"><div>SIM = simulated season, fictional brands, built on slide 1's assumptions. Forecast = cash received + each unpaid amount × its chance of landing by 20 Dec. Live app, repo and method: see README.</div><div class="r">Vraj Shah · RISA Labs Growth APM 2026-27 · 3 / 3</div></div>
 </section>
 </body></html>

@@ -12,6 +12,6 @@ const over = await pg.evaluate(() => [...document.querySelectorAll("section.s")]
 }));
 console.log(JSON.stringify(over));
 const secs = await pg.$$("section.s");
-for (let i = 0; i < secs.length; i++) await secs[i].screenshot({ path: `p${i + 1}.png` });
+for (let i = 0; i < secs.length; i++) await secs[i].screenshot({ path: `q${i + 1}.png` });
 await pg.pdf({ path: "deck.pdf", width: "1920px", height: "1080px", printBackground: true });
 await b.close();

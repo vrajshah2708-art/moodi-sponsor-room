@@ -1,0 +1,25 @@
+@font-face{font-family:PJS;src:url(node_modules/@fontsource/plus-jakarta-sans/files/plus-jakarta-sans-latin-400-normal.woff2);font-weight:400}
+@font-face{font-family:PJS;src:url(node_modules/@fontsource/plus-jakarta-sans/files/plus-jakarta-sans-latin-600-normal.woff2);font-weight:600}
+@font-face{font-family:PJS;src:url(node_modules/@fontsource/plus-jakarta-sans/files/plus-jakarta-sans-latin-800-normal.woff2);font-weight:800}
+@page{size:A4}
+body{font-family:PJS,Inter,sans-serif;color:#17193b;font-size:10.2pt;line-height:1.5}
+.cover{border-top:5px solid;border-image:linear-gradient(90deg,#1f4fe0,#6a3fe0) 1;padding-top:10px;margin-bottom:6px}
+.kick{display:inline-block;background:#1f4fe0;color:#fff;font-weight:800;font-size:9pt;letter-spacing:.05em;padding:4px 12px;border-radius:999px}
+h1{font-size:23pt;font-weight:800;color:#151a5e;line-height:1.15;margin:10px 0 6px;letter-spacing:-.01em}
+h2{font-size:15pt;font-weight:800;color:#151a5e;margin:22px 0 8px;padding-top:6px;border-top:2px solid #e3e8f6;page-break-after:avoid;display:flex;align-items:center;gap:10px}
+h2 .pill{background:#151a5e;color:#fff;border-radius:50%;width:26px;height:26px;display:inline-grid;place-items:center;font-size:11pt;flex:none}
+h3{font-size:12pt;font-weight:800;color:#1f4fe0;margin:14px 0 6px;page-break-after:avoid}
+p{margin:6px 0}
+strong{font-weight:800;color:#151a5e}
+a{color:#1f4fe0;text-decoration:none}
+ul,ol{margin:5px 0 5px 18px}li{margin:2px 0}
+table{border-collapse:separate;border-spacing:0;width:100%;margin:8px 0 10px;font-size:9pt;border:1.5px solid #c8d5f7;border-radius:8px;overflow:hidden;page-break-inside:auto}
+thead th{background:#151a5e;color:#fff;font-weight:800;text-align:left;padding:6px 8px}
+td{padding:5px 8px;border-top:1px solid #e3e8f6;vertical-align:top}
+tbody tr:nth-child(even) td{background:#f5f8ff}
+tr{page-break-inside:avoid}
+code{font-family:"IBM Plex Mono",monospace;font-size:8.6pt;background:#eef3ff;border-radius:4px;padding:0 3px}
+pre{background:#0f1340;color:#e6e9ff;border-radius:8px;padding:10px 12px;font-size:8.4pt;white-space:pre-wrap}
+pre code{background:none;color:inherit;padding:0}
+hr{border:none;border-top:1.5px dashed #b6bfdc;margin:14px 0}
+blockquote{border-left:4px solid #6a3fe0;background:#f4f0ff;margin:8px 0;padding:6px 12px}

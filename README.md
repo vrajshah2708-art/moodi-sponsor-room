@@ -5,6 +5,7 @@
 
 | What | Where |
 |---|---|
+| README as a designed PDF | [`deck/README_Vraj_Shah_RISA_Growth_APM.pdf`](deck/README_Vraj_Shah_RISA_Growth_APM.pdf) |
 | Three-slide strategy (PDF) | [`deck/Vraj_Shah_RISA_Growth_APM_Challenge_B.pdf`](deck/Vraj_Shah_RISA_Growth_APM_Challenge_B.pdf) |
 | Live product | **LIVE_URL** (dashboard, rules, task board, embedded analyst, evals) |
 | Model behind every slide number | [`analysis/target_model.py`](analysis/target_model.py) → `analysis/target_model.json` |
