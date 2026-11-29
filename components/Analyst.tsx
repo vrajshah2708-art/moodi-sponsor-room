@@ -30,6 +30,7 @@ export function Analyst({ ws }: { ws: string }) {
   const end = useRef<HTMLDivElement>(null);
   useEffect(() => { end.current?.scrollIntoView({ behavior: "smooth" }); }, [msgs, busy]);
   useEffect(() => { setMsgs([]); }, [ws]);
+  useEffect(() => { const f = () => setOpen(true); window.addEventListener("open-analyst", f); return () => window.removeEventListener("open-analyst", f); }, []);
 
   async function ask(text: string) {
     if (!text.trim() || busy) return;
@@ -59,11 +60,11 @@ export function Analyst({ ws }: { ws: string }) {
 
   return (
     <>
-      {!open && <button onClick={() => setOpen(true)} className="fixed bottom-5 right-5 z-30 bg-ink text-paper rounded-full px-5 py-3 shadow-lg text-[14px]">Ask the analyst</button>}
+      {!open && <button onClick={() => setOpen(true)} className="lg:hidden fixed bottom-5 right-5 z-30 bg-brand text-white rounded-full px-5 py-3 shadow-lg text-[14px] font-semibold">Ask the analyst</button>}
       {open && (
-        <aside className="fixed z-30 bottom-0 right-0 md:bottom-5 md:right-5 w-full md:w-[460px] h-[85vh] md:h-[640px] bg-white border border-line md:rounded-xl shadow-2xl flex flex-col">
+        <aside className="fixed z-30 bottom-0 right-0 md:bottom-5 md:right-5 w-full md:w-[480px] h-[85vh] md:h-[680px] bg-white border border-line md:rounded-2xl shadow-2xl flex flex-col">
           <div className="flex items-center justify-between px-4 py-3 border-b border-line">
-            <div><div className="font-semibold text-[14px]">Analyst</div>
+            <div><div className="font-semibold text-[15px]">Ask the analyst</div>
               <div className="text-[12px] text-mute">Answers from this workspace's records{sp.get("d") ? ` as of ${sp.get("d")}` : ""}. Changes need your confirmation.</div></div>
             <div className="flex gap-2">
               {msgs.length > 0 && <button onClick={() => setMsgs([])} className="text-[12px] text-mute underline">Clear</button>}
@@ -74,20 +75,20 @@ export function Analyst({ ws }: { ws: string }) {
             {msgs.length === 0 && (
               <div className="space-y-2">
                 <div className="text-[13px] text-mute">Try one of these, or ask anything about the pipeline, invoices, channels or tasks:</div>
-                {(SUGGEST[ws] ?? []).map((s) => <button key={s} onClick={() => ask(s)} className="block w-full text-left text-[13px] px-3 py-2 rounded-lg border border-line hover:border-ink">{s}</button>)}
+                {(SUGGEST[ws] ?? []).map((s) => <button key={s} onClick={() => ask(s)} className="block w-full text-left text-[13px] px-3 py-2 rounded-lg border border-line hover:border-brand hover:bg-brandbg">{s}</button>)}
               </div>)}
             {msgs.map((m, i) => (
               <div key={i} className={m.role === "user" ? "text-right" : ""}>
-                <div className={`inline-block text-left text-[14px] leading-relaxed whitespace-pre-wrap rounded-lg px-3 py-2 max-w-[92%] ${m.role === "user" ? "bg-ink text-paper" : m.error ? "bg-riskbg" : "bg-paper"}`}>{m.content}</div>
+                <div className={`inline-block text-left text-[14px] leading-relaxed whitespace-pre-wrap rounded-lg px-3 py-2 max-w-[92%] ${m.role === "user" ? "bg-brand text-white" : m.error ? "bg-riskbg" : "bg-paper"}`}>{m.content}</div>
                 {m.proposals?.map((p) => (
-                  <div key={p.id} className="mt-2 border border-ink rounded-lg p-3 text-[13px] bg-white">
+                  <div key={p.id} className="mt-2 border border-brand rounded-lg p-3 text-[13px] bg-white">
                     <div className="font-semibold">Proposed {p.kind === "task" ? "task" : p.kind === "payment" ? "payment record" : p.kind === "stage" ? "stage change" : "campaign status"}</div>
                     <div className="mt-1">{p.kind === "task" ? <>{p.title}{p.owner_name ? ` · ${p.owner_name}` : ""}{p.due_date ? ` · due ${p.due_date}` : ""} · {p.priority}</> :
                       p.kind === "payment" ? <>₹{Number(p.amount_inr).toLocaleString("en-IN")} received on {p.received_on} against {p.invoice_id}</> :
                       p.kind === "stage" ? <>{p.opportunity_id} → {p.stage.replaceAll("_", " ")} on {p.on}</> : <>{p.sponsor_campaign_id} → {p.status}: {p.reason}</>}</div>
                     {p.evidence && <div className="text-mute mt-1">Why: {p.evidence}</div>}
                     {p._done ? <div className="mt-2 text-[12px] text-mute">{p._done}</div> :
-                      <div className="mt-2 flex gap-2"><button onClick={() => confirm(i, p)} className="bg-ink text-paper rounded px-3 py-1">Confirm</button>
+                      <div className="mt-2 flex gap-2"><button onClick={() => confirm(i, p)} className="bg-brand text-white rounded px-3 py-1">Confirm</button>
                         <button onClick={() => dismiss(i, p.id)} className="border border-line rounded px-3 py-1">Dismiss</button></div>}
                   </div>))}
                 {m.evidence && m.evidence.length > 0 && (
@@ -104,7 +105,7 @@ export function Analyst({ ws }: { ws: string }) {
           </div>
           <form onSubmit={(e) => { e.preventDefault(); ask(input); }} className="border-t border-line p-3 flex gap-2">
             <input value={input} onChange={(e) => setInput(e.target.value)} placeholder="Ask about cash, deals, channels, tasks…" className="flex-1 border border-line rounded-lg px-3 py-2 text-[14px]" />
-            <button disabled={busy} className="bg-ink text-paper rounded-lg px-4 text-[14px] disabled:opacity-50">Ask</button>
+            <button disabled={busy} className="bg-brand text-white rounded-lg px-4 text-[14px] disabled:opacity-50">Ask</button>
           </form>
         </aside>)}
     </>

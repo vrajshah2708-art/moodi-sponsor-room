@@ -1,4 +1,4 @@
-# Sponsor Cash Room · Mood Indigo 2026
+# Banked · Sponsor cash room for Mood Indigo 2026
 
 **RISA Labs · Associate PM, Growth · campus assignment · Vraj Shah (IIT Bombay)**
 **Challenge B: maximise sponsorship cash collected before the festival.**
@@ -244,18 +244,18 @@ Each threshold is a rule in `lib/rules.ts`, editable on the **Decide** page. Eve
 
 ## 8. The product
 
-### 8.1 Pages (each with an "as of" date picker; nothing after that date leaks in)
+### 8.1 Pages
+
+Layout: a left sidebar (season switcher and the five rooms) and a top bar with an **as-of date slider**. Drag it to any day and every number is recomputed from the records known on that day; nothing later leaks in. The "Ask the analyst" button opens the chat.
 
 | Page | What it answers |
 |---|---|
-| **Cash room** | Collected, Day-1 forecast vs goal, cash still owed and unlikely to land, signed vs received path, today's calls, funnel, warm vs cold |
-| **Pipeline** | Campaign KPIs (attempts → brands → conversations → proposals → signed, win rate, days to sign, stuck deals); deal list with stage and age |
-| **Receivables** | Every invoice and signed-not-invoiced deal, with due date, expected date, P(paid by 20 Dec) and expected ₹ |
-| **Inventory** | Slots by tier: units, sold, open bids, sell-through, sold value vs list value |
-| **Decide** | Scale / change / stop calls with value vs threshold and sample size; editable thresholds; "make task" from any call |
-| **Execute** | Task board (owner, due date, priority, status, links to deal/brand/campaign) and campaign status (active / paused / stopped) |
-| **Data** | Record a payment, move a deal's stage, upload a workbook, reset a workspace, metric definitions and assumptions, change log, Excel export |
-| **Evals** | Run the engine checks and the live analyst test questions from the browser |
+| **Measure** | Headline sentence (banked, signed, Day-1 forecast vs goal). Five KPI cards with progress bars: Day-1 forecast with an ~80% range, banked, owed (likely vs at risk), signed cash, core slots sold. **Cash against the goal** chart: goal (with revisions), signed, invoiced, banked, and the expected cash path to Day 1 with its band; hover and table view. **Cash funnel** in rupees with the goal tick, and brand/deal counts kept separate. **How the forecast is built**, each row tagged From records or Assumption. Campaign table with today's call. |
+| **Diagnose** | Where signed value sits (banked / likely / at risk / in-kind). Where every prospect brand ended up. Stage-by-stage heatmap per campaign against the all-campaign figure. Who pays late by segment. The receivables least likely to land. Stuck deals. What is left to sell. |
+| **Decide** | The plan's five bets with their live early signal and scale / change / stop lines. Every rule call as a card: why, value vs threshold, sample size, the move, and a "Make task" button. Editable thresholds. |
+| **Execute** | Task board (to do, doing, blocked, done) with owners, due dates, priority and evidence; new task form; campaign status (active / paused / stopped). |
+| **Data** | Record a payment, move a deal's stage, upload a workbook, reset, export; cleaning report, versioned targets, definitions, what the data cannot answer, change log. |
+| **Evals** | Run the engine checks and the live analyst questions from the browser. |
 
 **Workspaces:**
 

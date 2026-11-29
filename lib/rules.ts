@@ -72,7 +72,7 @@ export async function evaluateRules(ws: string, d: string): Promise<{ calls: Cal
       if (r.outstanding_inr >= T.cash_at_risk.min_sample && Number(r.p_by_day1) < T.cash_at_risk.value)
         calls.push({ rule: "cash_at_risk", call: "CHANGE", subject: `${r.brand_name} — ${r.milestone ?? r.kind}`, subject_id: r.ref_id,
           value: Number(r.p_by_day1), threshold: T.cash_at_risk.value, n: 1, amount: r.outstanding_inr,
-          why: `₹${(r.outstanding_inr / 1e5).toFixed(1)}L expected around ${r.expected_date} (${r.segment})`,
+          why: `₹${(r.outstanding_inr / 1e5).toFixed(1)}L expected around ${new Date(String(r.expected_date).slice(0, 10) + "T00:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" })} (${r.segment})`,
           action: "Ask for a 50% advance against delivery, or escalate to the sponsor's accounts payable with the PO and vendor code." });
       if (r.status === "overdue" && r.days_overdue > T.overdue.value)
         calls.push({ rule: "overdue", call: "CHANGE", subject: `${r.brand_name} — ${r.milestone}`, subject_id: r.ref_id,

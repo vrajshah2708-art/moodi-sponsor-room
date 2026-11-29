@@ -354,3 +354,26 @@ language sql stable as $$
   from src_inventory s where s.ws = p_ws and not s.is_copy
   order by s.slot_id
 $$;
+
+-- Expected cumulative cash for every day from d to the eve of Day 1, with an ~80% band.
+-- Same rule as the forecast: each unpaid amount x its chance of having landed by that day.
+-- Band: payments treated as independent, +/- 1.28 standard deviations (A).
+create or replace function m_cash_projection(p_ws text, d date)
+returns table (day date, expected bigint, low bigint, high bigint)
+language sql stable as $$
+  with r as (
+    select r.outstanding_inr::numeric o, r.expected_date, greatest(7, coalesce(b.pay_terms_days, 30) / 2.0) w
+    from m_receivables(p_ws, d) r
+    left join src_brands b on b.ws = p_ws and b.brand_id = r.brand_id and not b.is_copy),
+  col as (select coalesce(sum(paid_inr), 0)::numeric c from v_invoices(p_ws, d)),
+  ev as (select (event_starts_at::date - 1) as cutoff from v_event(p_ws)),
+  g as (
+    select gs::date dd,
+      coalesce(sum(r.o * f_p_by(gs::date, r.expected_date, r.w)), 0) e,
+      sqrt(coalesce(sum(r.o * r.o * f_p_by(gs::date, r.expected_date, r.w) * (1 - f_p_by(gs::date, r.expected_date, r.w))), 0)) sd
+    from generate_series(d, (select cutoff from ev), interval '1 day') gs left join r on true
+    group by gs)
+  select dd, ((select c from col) + e)::bigint, greatest((select c from col), (select c from col) + e - 1.28 * sd)::bigint,
+         ((select c from col) + e + 1.28 * sd)::bigint
+  from g where f_has_payment_records(p_ws) order by dd
+$$;

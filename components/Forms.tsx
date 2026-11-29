@@ -8,8 +8,8 @@ function useAct() {
   const run = (fn: () => Promise<any>, ok = "Saved") => start(async () => { try { await fn(); setMsg(ok); router.refresh(); } catch (e: any) { setMsg(`Error: ${e.message}`); } });
   return { pending, msg, run };
 }
-const inp = "border border-line rounded px-2 py-1 text-[13px] bg-white";
-const btn = "bg-ink text-paper rounded px-3 py-1 text-[13px] disabled:opacity-50";
+const inp = "border border-line rounded-lg px-2.5 py-1.5 text-[14px] bg-white";
+const btn = "bg-brand text-white rounded-lg px-3.5 py-1.5 text-[14px] font-semibold disabled:opacity-50";
 
 export function ThresholdRow({ ws, t }: { ws: string; t: any }) {
   const [v, setV] = useState(String(t.value)); const [n, setN] = useState(String(t.min_sample)); const { pending, msg, run } = useAct();
@@ -25,7 +25,7 @@ export function ResetThresholds({ ws }: { ws: string }) { const { pending, run }
 export function CallToTask({ ws, call }: { ws: string; call: any }) {
   const { pending, msg, run } = useAct();
   if (msg === "Task created") return <span className="text-[12px] text-cash">Task created</span>;
-  return <button disabled={pending} className="text-[12px] border border-line rounded px-2 py-0.5" onClick={() => run(() => createTask(ws, {
+  return <button disabled={pending} className="text-[13px] font-semibold text-brand border border-brand/30 bg-brandbg rounded-lg px-3 py-1 whitespace-nowrap" onClick={() => run(() => createTask(ws, {
     title: `${call.call === "STOP" ? "Stop" : call.call === "SCALE" ? "Scale" : "Act on"}: ${call.subject}`.slice(0, 140), detail: call.action,
     priority: call.call === "ALERT" || call.rule === "overdue" ? "P0" : "P1", evidence: `${call.why} (rule ${call.rule}: value ${call.value}, threshold ${call.threshold}, n=${call.n})`,
     sponsor_campaign_id: ["stop_channel", "scale_channel", "opt_out"].includes(call.rule) ? call.subject_id : null,
@@ -40,14 +40,14 @@ export function TaskBoard({ ws, tasks, owners }: { ws: string; tasks: any[]; own
   return (<div>
     {msg && <div className="text-[12px] text-mute mb-2">{msg}</div>}
     <div className="grid md:grid-cols-4 gap-3">
-      {cols.map(([k, label]) => (<div key={k} className="bg-line/40 rounded-lg p-2 min-h-[120px]">
-        <div className="text-[12px] font-semibold text-mute px-1 mb-2">{label} · {tasks.filter((t) => t.status === k).length}</div>
+      {cols.map(([k, label]) => (<div key={k} className="bg-[#ebe9e3] rounded-2xl p-3 min-h-[160px]">
+        <div className="text-[14px] font-semibold px-1 mb-3 flex justify-between"><span>{label}</span><span className="text-mute num">{tasks.filter((t) => t.status === k).length}</span></div>
         <div className="space-y-2">{tasks.filter((t) => t.status === k).map((t) => (
-          <div key={t.id} className="card p-2 text-[13px]">
-            <div className="flex justify-between gap-2"><span className="font-medium">{t.title}</span><span className={`num text-[11px] ${t.priority === "P0" ? "text-risk" : "text-mute"}`}>{t.priority}</span></div>
+          <div key={t.id} className="card p-3.5 text-[14px] shadow-[0_1px_2px_rgba(0,0,0,.04)]">
+            <div className="flex justify-between gap-2"><span className="font-medium">{t.title}</span><span className={`num text-[12px] font-semibold px-1.5 rounded ${t.priority === "P0" ? "bg-riskbg text-risk" : "bg-line text-mute"}`}>{t.priority}</span></div>
             {t.detail && <div className="text-[12px] text-mute mt-1">{t.detail}</div>}
             <div className="text-[12px] text-mute mt-1">{t.owner_name ?? "unassigned"}{t.due_date ? ` · due ${t.due_date.slice(0, 10)}` : ""}{t.due_date && t.due_date.slice(0, 10) < today && t.status !== "done" ? " · overdue" : ""}</div>
-            {t.source !== "manual" && <div className="text-[11px] mt-1"><span className="px-1 rounded bg-warnbg text-warn">{t.source === "analyst" ? "from analyst, confirmed" : "from rule"}</span></div>}
+            {t.source !== "manual" && <div className="text-[11px] mt-1"><span className="px-1.5 py-0.5 rounded bg-brandbg text-brand font-medium">{t.source === "analyst" ? "from analyst, confirmed" : "from rule"}</span></div>}
             {t.evidence && <div className="text-[11px] text-mute mt-1">Why: {t.evidence}</div>}
             <div className="flex flex-wrap gap-1 mt-2">
               <select disabled={pending} className={inp} value={t.status} onChange={(e) => run(() => updateTask(ws, t.id, { status: e.target.value }))}>
@@ -64,7 +64,7 @@ export function TaskBoard({ ws, tasks, owners }: { ws: string; tasks: any[]; own
 
 export function NewTask({ ws, owners, campaigns }: { ws: string; owners: string[]; campaigns: { id: string; name: string }[] }) {
   const { pending, msg, run } = useAct();
-  return (<form className="card p-3 flex flex-wrap gap-2 items-end" action={(fd) => run(() => createTask(ws, {
+  return (<form className="card p-4 flex flex-wrap gap-2 items-end" action={(fd) => run(() => createTask(ws, {
     title: fd.get("title"), detail: fd.get("detail") || null, owner_name: fd.get("owner") || null, due_date: fd.get("due") || null,
     priority: fd.get("priority"), sponsor_campaign_id: fd.get("campaign") || null }), "Task created")}>
     <input name="title" required placeholder="Task" className={`${inp} flex-1 min-w-[220px]`} />
@@ -113,5 +113,5 @@ export function UploadForm({ ws }: { ws: string }) {
 }
 export function ResetForm({ ws }: { ws: string }) {
   const { pending, msg, run } = useAct();
-  return (<span><button disabled={pending} className="border border-line rounded px-3 py-1 text-[13px]" onClick={() => run(() => resetWorkspace(ws), "Original workbook reloaded")}>Reset to original workbook</button>{msg && <span className="text-[12px] text-mute ml-2">{msg}</span>}</span>);
+  return (<span><button disabled={pending} className="border border-line rounded-lg px-3 py-1.5 text-[14px] bg-white" onClick={() => run(() => resetWorkspace(ws), "Original workbook reloaded")}>Reset to original workbook</button>{msg && <span className="text-[12px] text-mute ml-2">{msg}</span>}</span>);
 }

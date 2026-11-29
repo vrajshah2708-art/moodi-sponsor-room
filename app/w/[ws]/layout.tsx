@@ -1,8 +1,6 @@
-import Link from "next/link";
 import { Suspense } from "react";
-import { WORKSPACES, eventInfo, getDb, wsInfo } from "@/lib/data";
-import { Nav } from "@/components/Nav";
-import { AsOfServer } from "@/components/AsOfServer";
+import { WORKSPACES, eventInfo, getDb, q } from "@/lib/data";
+import { Sidebar, TopBar, MobileNav } from "@/components/Shell";
 import { Analyst } from "@/components/Analyst";
 
 export const dynamic = "force-dynamic";
@@ -10,29 +8,19 @@ export const dynamic = "force-dynamic";
 export default async function WsLayout({ children, params }: { children: React.ReactNode; params: Promise<{ ws: string }> }) {
   const { ws } = await params;
   await getDb();
-  const info = wsInfo(ws);
   const ev = await eventInfo(ws);
+  const targets = await q(`select effective_at::date::text d, target_version from src_targets where ws=$1 order by effective_at`, [ws]);
+  const markers = targets.slice(1).map((t: any) => ({ day: t.d, label: "Goal revised" }));
+  const wss = WORKSPACES.map((w) => ({ ws: w.ws, label: w.short, sub: w.sub }));
   return (
     <div className="min-h-screen">
-      <header className="border-b border-line bg-paper/95 sticky top-0 z-20 backdrop-blur">
-        <div className="max-w-[1200px] mx-auto px-4 py-3 flex flex-wrap items-center gap-x-6 gap-y-2">
-          <Link href="/" className="font-semibold text-[15px]">Sponsor Cash Room</Link>
-          <div className="flex gap-1 text-[13px]">
-            {WORKSPACES.map((w) => (
-              <Link key={w.ws} href={`/w/${w.ws}`} className={`px-2 py-1 rounded border ${w.ws === ws ? "border-ink bg-white" : "border-line text-mute"}`}>
-                {w.label}{w.kind === "simulated" ? " · simulated" : ""}
-              </Link>))}
-          </div>
-          <div className="ml-auto"><Suspense><AsOfServer ws={ws} min={ev.history_start} max={ev.history_end} /></Suspense></div>
-        </div>
-        <div className="max-w-[1200px] mx-auto px-4 pb-2"><Suspense><Nav ws={ws} /></Suspense></div>
-      </header>
-      {info.kind === "simulated" && (
-        <div className="max-w-[1200px] mx-auto px-4 mt-3 text-[12px] text-mute">
-          Simulated season: fictional brands and deals, built on the assumptions listed on the Data page. Switch to <Link className="underline" href="/w/campusfest-2025">CampusFest 2025</Link> for the supplied dataset.
-        </div>)}
-      <main className="max-w-[1200px] mx-auto px-4 pb-24">{children}</main>
-      <Analyst ws={ws} />
+      <Suspense><Sidebar ws={ws} workspaces={wss} /></Suspense>
+      <div className="lg:pl-[248px]">
+        <Suspense><TopBar ws={ws} workspaces={wss} min={ev.history_start} max={ev.history_end} day1={ev.event_starts_at.slice(0, 10)} markers={markers} /></Suspense>
+        <Suspense><MobileNav ws={ws} /></Suspense>
+        <main className="px-4 lg:px-9 pb-24 max-w-[1440px]">{children}</main>
+      </div>
+      <Suspense><Analyst ws={ws} /></Suspense>
     </div>
   );
 }

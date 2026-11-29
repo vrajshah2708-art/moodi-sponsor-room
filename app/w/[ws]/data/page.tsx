@@ -1,7 +1,7 @@
 import { q, resolveDay, eventInfo, wsInfo, metrics } from "@/lib/data";
 import { DEFINITIONS, CANNOT_ANSWER } from "@/lib/definitions";
 import { day } from "@/lib/fmt";
-import { Section, Note, Th, Td } from "@/components/ui";
+import { Section, Note, Th, Td, PageHead } from "@/components/ui";
 import { PaymentForm, StageForm, UploadForm, ResetForm } from "@/components/Forms";
 import { SOURCE_TABLES } from "@/lib/load";
 
@@ -18,13 +18,12 @@ export default async function Data({ params, searchParams }: { params: Promise<{
   const opps = await metrics.opps(ws, ev.history_end);
   return (
     <div>
-      <h1 className="text-[24px] font-semibold mt-6">{info.label}: what the records are, how they are cleaned, and what they cannot tell you.</h1>
-      <Note>{info.description} Records: {day(ev.history_start)} → {day(ev.history_end)}. Event starts {day(ev.event_starts_at)}.</Note>
+      <PageHead title="Data">{info.description} Records run {day(ev.history_start)} → {day(ev.history_end)}; the event starts {day(ev.event_starts_at)}.</PageHead>
       <Section title="Change the data" kicker="Every page and the analyst read these records">
-        <div className="card p-4 space-y-4">
-          {invoices.length > 0 && <div><div className="text-[13px] font-medium mb-1">Record a payment</div><PaymentForm ws={ws} invoices={invoices} maxDay={ev.history_end} /></div>}
-          <div><div className="text-[13px] font-medium mb-1">Change a deal stage</div><StageForm ws={ws} opps={opps} maxDay={ev.history_end} /></div>
-          <div><div className="text-[13px] font-medium mb-1">Upload a workbook (same sheets and columns; replaces this workspace's records)</div><UploadForm ws={ws} /></div>
+        <div className="card p-5 space-y-5">
+          {invoices.length > 0 && <div><div className="text-[15px] font-semibold mb-2">Record a payment</div><PaymentForm ws={ws} invoices={invoices} maxDay={ev.history_end} /></div>}
+          <div><div className="text-[15px] font-semibold mb-2">Change a deal stage</div><StageForm ws={ws} opps={opps} maxDay={ev.history_end} /></div>
+          <div><div className="text-[15px] font-semibold mb-2">Upload a workbook (same sheets and columns; replaces this workspace's records)</div><UploadForm ws={ws} /></div>
           <div className="flex items-center gap-3"><a className="underline text-[13px]" href={`/api/export?ws=${ws}`}>Download the current records (.xlsx)</a><ResetForm ws={ws} /></div>
         </div>
       </Section>
@@ -39,10 +38,10 @@ export default async function Data({ params, searchParams }: { params: Promise<{
         </tbody></table></div>
       </Section>
       <Section title="Definitions and assumptions" kicker="Shared with the analyst">
-        <div className="card divide-y divide-line">{Object.entries(DEFINITIONS).map(([k, v]) => (<div key={k} className="p-3 grid md:grid-cols-[220px_1fr] gap-2 text-[13px]"><div className="num text-mute">{k}</div><div>{v}</div></div>))}</div>
+        <div className="card divide-y divide-line">{Object.entries(DEFINITIONS).map(([k, v]) => (<div key={k} className="px-5 py-3 grid md:grid-cols-[240px_1fr] gap-2 text-[14.5px]"><div className="num text-mute">{k}</div><div>{v}</div></div>))}</div>
       </Section>
       <Section title="What these records cannot tell you" kicker="The analyst says so instead of guessing">
-        <ul className="card p-4 list-disc ml-5 text-[14px] space-y-1">{CANNOT_ANSWER[info.kind].map((x) => <li key={x}>{x}</li>)}</ul>
+        <ul className="card p-5 pl-9 list-disc text-[15px] space-y-1.5">{CANNOT_ANSWER[info.kind].map((x) => <li key={x}>{x}</li>)}</ul>
       </Section>
       <Section title="Change log" kicker="Latest 25">
         <div className="card overflow-x-auto"><table className="w-full"><thead><tr><Th>When (server time)</Th><Th>Who</Th><Th>What</Th><Th>Detail</Th></tr></thead><tbody>
