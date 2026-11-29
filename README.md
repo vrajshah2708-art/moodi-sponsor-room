@@ -83,7 +83,7 @@ Tags used everywhere (deck, app, analyst): **S** = sourced · **D** = derived fr
 - **Cold channels: 0 standing wins from 33 opportunities.** Brand Discovery Email made 224 attempts, which produced 7 meetings, 7 opt-outs and 0 deals.
 - **Warm funnel:**
   - 39 of 44 brands replied (89%).
-  - 25 of 25 opportunities reached a proposal.
+  - 25 of those 39 conversations became proposals (64%).
   - 24 of 25 signed (96%).
   - Average deal: ₹93k. Deals signed ~10 days after the opportunity opened.
 - **Confirmed value ₹22.4 L** = ₹20.0 L cash (20 deals) + ₹2.4 L in-kind (4 deals). One deal was withdrawn 23 days after confirmation.
@@ -105,7 +105,7 @@ Tags used everywhere (deck, app, analyst): **S** = sourced · **D** = derived fr
 | Status quo | 65% of core slots sold at 85% of list; 93% of value in cash; invoice 7 days after signing; no advance; full delays | Cold-heavy outreach, typical fest back office |
 | Base (all five bets on) | 75% sold at 90% of list; signatures 1 week earlier; 50% advance; invoice in 2 days; delays × 0.4; 60% of packs; 25% of barter partners top up | Each change belongs to one bet (see §6) |
 | Stretch | 85% at 95%; signatures 2 weeks earlier; delays × 0.3; 85% of packs; 40% top-ups; 97% cash share | Both titles signed by mid-October |
-| Funnel rates for core slots | Prospect → conversation 80%, → proposal 55%, → signed 50% | The supplied warm rates (89/100/96%), cut hard because MI tickets are 3–80× CampusFest's ₹93k average deal |
+| Funnel rates for core slots | Prospect → conversation 80%, → proposal 55%, → signed 50% | The supplied warm rates (89% / 64% / 96%), cut hard because MI tickets are 3–80× CampusFest's ₹93k average deal |
 | Bet costs | Warm desk ₹4.5 L (meet-ups ₹1.5 L + 10% agency fee on ~₹30 L ≈ ₹3 L) · packs ₹0.86 L (2% gateway + ₹50k promotion) · others ₹0 cash | The advance bonus is paid in unsold digital inventory |
 | Confidence | 0.7 / 0.7 / 0.6 / 0.5 / 0.4 | Judgement, stated so it can be argued with |
 | Effort (person-weeks) | 10 / 4 / 2 / 3 / 2; capacity ~36 pw spare (6 people × 16 weeks, ~60 pw spent selling and servicing) | Judgement |

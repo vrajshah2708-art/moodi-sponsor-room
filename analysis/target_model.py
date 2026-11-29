@@ -151,7 +151,7 @@ def run():
     out["sensitivity"]["advance uptake halved"] = evaluate(p)["cash_by_day1"]
     SEGMENTS.update(saved)
     # Plan funnel for the core inventory (warm channels only). Rates A, anchored on CampusFest warm
-    # channels (D: 39 of 44 brands replied = 89%; 25 of 25 opportunities reached proposal; 24 of 25 signed = 96%)
+    # channels (D: 39 of 44 brands replied = 89%; 25 of 39 conversations became proposals = 64%; 24 of 25 signed = 96%)
     # and haircut hard because Mood Indigo tickets are 5-80x CampusFest's Rs 93k average deal.
     FUNNEL_RATES = dict(conversation=0.80, proposal=0.55, signed=0.50)
     core_deals = round(sum(u for _, u, _ in CORE_INVENTORY) * p["sell"])
