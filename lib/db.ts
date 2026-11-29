@@ -78,7 +78,8 @@ async function makePglite(dir?: string): Promise<DB> {
 export async function openDb(opts: { url?: string; dir?: string; memory?: boolean } = {}): Promise<DB> {
   const url = opts.url ?? process.env.DATABASE_URL;
   if (url && !opts.memory) return makeNeon(url);
-  return makePglite(opts.memory ? undefined : (opts.dir ?? process.env.PGLITE_DIR ?? path.join(process.cwd(), ".pglite")));
+  const fallback = process.env.VERCEL ? "/tmp/pglite" : path.join(process.cwd(), ".pglite");   // Vercel: only /tmp is writable
+  return makePglite(opts.memory ? undefined : (opts.dir ?? process.env.PGLITE_DIR ?? fallback));
 }
 
 export function db(): Promise<DB> {
