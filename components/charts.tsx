@@ -23,14 +23,14 @@ export function CashPath({ collected, signed, goal, forecast, cutoff, startDay, 
         <text x={L - 8} y={y(v) + 4} textAnchor="end" fontSize="11" fill="#6b6a66" className="num">{inr(v)}</text></g>))}
       {months.map((m) => (<text key={m} x={x(m)} y={H - 10} fontSize="11" fill="#6b6a66" textAnchor="middle">{new Date(m).toLocaleDateString("en-IN", { month: "short", timeZone: "UTC" })}</text>))}
       {goal ? (<g><line x1={L} x2={W - R} y1={y(goal)} y2={y(goal)} stroke="#1d1d1b" strokeDasharray="4 4" />
-        <text x={W - R} y={y(goal) - 6} textAnchor="end" fontSize="11" fill="#1d1d1b">Goal {inr(goal)}</text></g>) : null}
+        <text x={W - R} y={y(goal) - 6} textAnchor="end" fontSize="11" fill="#1d1d1b" stroke="#ffffff" strokeWidth="5" paintOrder="stroke" strokeLinejoin="round">Goal {inr(goal)}</text></g>) : null}
       <path d={path(signed)} fill="none" stroke="#9aa39d" strokeWidth="1.5" />
       <path d={path(collected)} fill="none" stroke="#1f6f4a" strokeWidth="2.5" />
       {last && forecast != null && cutoff ? (<g>
         <line x1={x(last.day)} y1={y(last.value)} x2={x(cutoff)} y2={y(forecast)} stroke="#1f6f4a" strokeWidth="2" strokeDasharray="5 4" />
         <circle cx={x(cutoff)} cy={y(forecast)} r="4" fill="#1f6f4a" />
-        <text x={x(cutoff) - 8} y={y(forecast) - 10} textAnchor="end" fontSize="12" fontWeight="600" fill="#1f6f4a">Day-1 forecast {inr(forecast)}</text></g>) : null}
-      {last && collected.length ? <text x={x(last.day) - 4} y={y(last.value) + 18} textAnchor="end" fontSize="12" fontWeight="600" fill="#1f6f4a">Collected {inr(last.value)}</text> : null}
+        <text x={x(cutoff)} y={y(forecast) + 22} textAnchor="end" fontSize="12" fontWeight="600" fill="#1f6f4a" stroke="#ffffff" strokeWidth="5" paintOrder="stroke" strokeLinejoin="round">Day-1 forecast {inr(forecast)}</text></g>) : null}
+      {last && collected.length ? <text x={x(last.day) + 6} y={y(last.value) + 26} textAnchor="start" fontSize="12" fontWeight="600" fill="#1f6f4a" stroke="#ffffff" strokeWidth="5" paintOrder="stroke" strokeLinejoin="round">Collected {inr(last.value)}</text> : null}
       <text x={L + 4} y={T + 10} fontSize="11" fill="#6b6a66">{legend}</text>
     </svg>
   );

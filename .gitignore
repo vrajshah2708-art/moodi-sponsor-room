@@ -2,3 +2,5 @@
 node_modules
 .next
 .pglite
+!.env.example
+__pycache__/

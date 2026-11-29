@@ -373,7 +373,7 @@ camps = pd.DataFrame([dict(campaign_name=c[1], channel=c[2], objective=c[3], aud
                       for c in CAMPAIGNS])
 inv_df = pd.DataFrame([dict(slot_id=s[0], slot_name=s[1], tier=s[2], night=s[3], list_price_inr=s[4], units=s[5], cash_only=s[6]) for s in INVENTORY])
 
-out = "app/data/moodi_2026_sponsor_sim.xlsx"
+out = "data/moodi_2026_sponsor_sim.xlsx"
 with pd.ExcelWriter(out, engine="openpyxl") as w:
     pd.DataFrame([dict(note="SIMULATED. Mood Indigo 2026 sponsorship season, 1 Sep to 29 Nov 2026. Fictional brands, people and deals. "
                        "Same sheets and columns as the supplied sponsor dataset plus Inventory, Invoices and Payments. "

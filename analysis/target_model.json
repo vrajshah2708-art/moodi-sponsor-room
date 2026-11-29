@@ -1,0 +1,156 @@
+{
+ "status_quo": {
+  "core_list": 36350000,
+  "signed": 20083375,
+  "cash_signed": 18677539,
+  "cash_by_day1": 7060541,
+  "collectible_core": 0.378,
+  "units": 29
+ },
+ "waterfall": [
+  {
+   "id": "B1",
+   "name": "Warm desk first: renewals, alumni and agency intros; cold spray stopped",
+   "gain": 4106728,
+   "cost": 450000,
+   "net": 3656728,
+   "effort_pw": 10,
+   "confidence": 0.7,
+   "risked": 2559710,
+   "per_pw": 2.56
+  },
+  {
+   "id": "B2",
+   "name": "Collections desk: vendor pack at proposal, weekly AP follow-up",
+   "gain": 2353316,
+   "cost": 0,
+   "net": 2353316,
+   "effort_pw": 4,
+   "confidence": 0.7,
+   "risked": 1647321,
+   "per_pw": 4.12
+  },
+  {
+   "id": "B3",
+   "name": "Advance clause: 50% on signature, pay-by-date deliverable bonus",
+   "gain": 1642477,
+   "cost": 0,
+   "net": 1642477,
+   "effort_pw": 2,
+   "confidence": 0.6,
+   "risked": 985486,
+   "per_pw": 4.93
+  },
+  {
+   "id": "B4",
+   "name": "Self-serve packs for D2C and startups, paid upfront by link",
+   "gain": 1800000,
+   "cost": 86000,
+   "net": 1714000,
+   "effort_pw": 3,
+   "confidence": 0.5,
+   "risked": 857000,
+   "per_pw": 2.86
+  },
+  {
+   "id": "B5",
+   "name": "Barter top-ups: ask media/food partners for a cash component",
+   "gain": 480000,
+   "cost": 0,
+   "net": 480000,
+   "effort_pw": 2,
+   "confidence": 0.4,
+   "risked": 192000,
+   "per_pw": 0.96
+  }
+ ],
+ "rank": [
+  "B1",
+  "B2",
+  "B3",
+  "B4",
+  "B5"
+ ],
+ "effort_total_pw": 21,
+ "capacity_pw": 36,
+ "base": {
+  "core_list": 36350000,
+  "signed": 26936250,
+  "cash_signed": 25218712,
+  "cash_by_day1": 17443062,
+  "collectible_core": 0.665,
+  "units": 57
+ },
+ "base_params": {
+  "sell": 0.75,
+  "price": 0.9,
+  "cash_share": 0.93,
+  "curve_shift": 1,
+  "advance": true,
+  "invoice_lag": 2,
+  "slip_factor": 0.4,
+  "self_serve": 0.6,
+  "barter_conv": 0.25
+ },
+ "stretch": {
+  "core_list": 36350000,
+  "signed": 32862625,
+  "cash_signed": 31982046,
+  "cash_by_day1": 24558461,
+  "collectible_core": 0.746,
+  "units": 71
+ },
+ "alone": {
+  "B1": 3825865,
+  "B2": 2263030,
+  "B3": 1789247,
+  "B4": 1800000,
+  "B5": 480000
+ },
+ "sign_by": {
+  "PSU & banks": "2026-10-13",
+  "FMCG & beverage": "2026-10-30",
+  "Fintech & consumer internet": "2026-11-16",
+  "D2C & apparel": "2026-11-26",
+  "Education & careers": "2026-11-16"
+ },
+ "sensitivity": {
+  "core list prices -25% / +25%": [
+   13649451,
+   21236673
+  ],
+  "sell-through 65% / 85%": [
+   15421320,
+   19464803
+  ],
+  "signatures 1 week later / earlier": [
+   15557816,
+   19096767
+  ],
+  "advance uptake halved": 16741543
+ },
+ "funnel": {
+  "rates": {
+   "conversation": 0.8,
+   "proposal": 0.55,
+   "signed": 0.5
+  },
+  "warm_prospects": 150,
+  "conversations": 120,
+  "proposals": 66,
+  "signed_core": 33,
+  "self_serve_packs": 24,
+  "barter_topups": 10,
+  "avg_core_deal": 743523,
+  "signed_core_value": 24536250,
+  "cash_signed_core": 22818712,
+  "banked_core": 15174444
+ },
+ "reality_check": {
+  "anchor_cr": 1.0,
+  "years": 13,
+  "low_cr": 2.72,
+  "high_cr": 3.45,
+  "base_signed_cr": 2.69
+ }
+}

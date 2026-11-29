@@ -53,7 +53,7 @@ export async function evaluateRules(ws: string, d: string): Promise<{ calls: Cal
       calls.push({ rule: "scale_channel", call: "SCALE", subject: c.campaign_name, subject_id: c.sponsor_campaign_id,
         value: Number(c.win_rate), threshold: T.scale_channel.value, n: closed,
         why: `${c.signed} of ${closed} closed deals signed (${Math.round(Number(c.win_rate) * 100)}%)`,
-        action: "Give this channel more owner hours and more introductions this week." });
+        action: "Put more owner hours, introductions or inventory into this channel this week." });
     if (c.brands_touched >= T.opt_out.min_sample && c.opt_outs / Math.max(1, c.brands_touched) > T.opt_out.value)
       calls.push({ rule: "opt_out", call: "STOP", subject: c.campaign_name, subject_id: c.sponsor_campaign_id,
         value: c.opt_outs / c.brands_touched, threshold: T.opt_out.value, n: Number(c.brands_touched),

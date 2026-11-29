@@ -1,5 +1,5 @@
 import pandas as pd
-F='app/data/moodi_2026_sponsor_sim.xlsx'
+F='data/moodi_2026_sponsor_sim.xlsx'
 r=lambda s: pd.read_excel(F,sheet_name=s)
 oh=r('Opportunity history').drop_duplicates('history_id'); po=r('Partner opportunities'); inv=r('Invoices'); pay=r('Payments'); b=r('Brands')
 ol=oh.sort_values('effective_at').groupby('opportunity_id').tail(1).merge(po[['opportunity_id','support_type','originating_campaign_name','slot_id','brand_id']],on='opportunity_id',suffixes=('','_o'))

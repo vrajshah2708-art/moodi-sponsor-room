@@ -13,7 +13,7 @@ WARM = {"Warm Partner Introductions", "Creator Network Referrals", "Partner Inte
 OPEN_STAGES = ["prospecting", "contacted", "proposal_sent", "negotiating"]
 
 
-def load(path="data/sponsor.xlsx"):
+def load(path="data/campusfest_2025_sponsor.xlsx"):
     r = lambda s: pd.read_excel(path, sheet_name=s)
     d = {
         "event": r("Event"), "targets": r("Targets"), "brands": r("Brands"),

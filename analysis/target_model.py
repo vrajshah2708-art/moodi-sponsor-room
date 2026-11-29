@@ -37,18 +37,23 @@ SIGN_CURVE = {12: 0.05, 10: 0.10, 8: 0.15, 7: 0.12, 6: 0.14, 5: 0.14, 4: 0.12, 3
 
 STATUS_QUO = dict(sell=0.65, price=0.85, cash_share=0.93, curve_shift=0, advance=False,
                   invoice_lag=7, slip_factor=1.0, self_serve=0.0, barter_conv=0.0)
-BETS = [  # (id, name, change, effort person-weeks, confidence)
+BETS = [  # (id, name, change, effort person-weeks, confidence, cash cost INR [A])
+    # B1 cost: alumni/agency meet-ups in Mumbai + Bengaluru Rs 1.5L, 10% referral fee on ~Rs 30L agency-sourced cash Rs 3L
     ("B1", "Warm desk first: renewals, alumni and agency intros; cold spray stopped",
-     dict(sell=0.75, price=0.90, curve_shift=1), 10, 0.7),
-    ("B2", "Advance clause: 50% on signature, pay-by-date deliverable bonus",
-     dict(advance=True), 2, 0.6),
-    ("B3", "Collections desk: vendor pack at proposal, weekly AP follow-up",
-     dict(invoice_lag=2, slip_factor=0.4), 4, 0.7),
+     dict(sell=0.75, price=0.90, curve_shift=1), 10, 0.7, 450_000),
+    # B2 cost: none in cash; process + one owner
+    ("B2", "Collections desk: vendor pack at proposal, weekly AP follow-up",
+     dict(invoice_lag=2, slip_factor=0.4), 4, 0.7, 0),
+    # B3 cost: none in cash; the pay-by-date bonus is unsold digital inventory (extra posts, stage mentions)
+    ("B3", "Advance clause: 50% on signature, pay-by-date deliverable bonus",
+     dict(advance=True), 2, 0.6, 0),
+    # B4 cost: payment-gateway fee ~2% of Rs 18L + Rs 50k promotion to D2C/startup lists
     ("B4", "Self-serve packs for D2C and startups, paid upfront by link",
-     dict(self_serve=0.60), 3, 0.5),
+     dict(self_serve=0.60), 3, 0.5, 86_000),
     ("B5", "Barter top-ups: ask media/food partners for a cash component",
-     dict(barter_conv=0.25), 2, 0.4),
+     dict(barter_conv=0.25), 2, 0.4, 0),
 ]
+CAPACITY_PW = 36   # A: 6 people x 16 weeks = 96 person-weeks; ~60 go to selling and servicing deals already in play
 STRETCH = dict(sell=0.85, price=0.95, cash_share=0.97, curve_shift=2, advance=True, invoice_lag=2,
                slip_factor=0.3, self_serve=0.85, barter_conv=0.40)
 BARTER_TOPUP = 60_000            # A: cash ask per converted barter partner
@@ -99,14 +104,28 @@ def evaluate(p):
 
 def run():
     out = {"status_quo": evaluate(STATUS_QUO), "waterfall": []}
-    p = copy.deepcopy(STATUS_QUO); prev = out["status_quo"]["cash_by_day1"]
-    for bid, name, change, effort, conf in BETS:
-        p.update(change)
-        r = evaluate(p)
-        gain = r["cash_by_day1"] - prev
-        out["waterfall"].append(dict(id=bid, name=name, gain=round(gain), effort_pw=effort, confidence=conf,
-                                     score=round(gain * conf / effort / 1e5, 2)))   # Rs lakh per person-week, risked
-        prev = r["cash_by_day1"]
+    import itertools
+    def value(ids):
+        q = copy.deepcopy(STATUS_QUO)
+        for bid, _, change, *_ in BETS:
+            if bid in ids: q.update(change)
+        return evaluate(q)["cash_by_day1"]
+    ids = [b[0] for b in BETS]
+    perms = list(itertools.permutations(ids))
+    shap = {i: 0.0 for i in ids}
+    for order in perms:          # Shapley value: average marginal gain over all 120 switch-on orders,
+        on = set(); prev = value(on)   # so no bet gets credit just for being switched on first or last
+        for i in order:
+            on.add(i); v = value(on); shap[i] += (v - prev) / len(perms); prev = v
+    for bid, name, change, effort, conf, cost in BETS:
+        gain = shap[bid]; net = gain - cost
+        out["waterfall"].append(dict(id=bid, name=name, gain=round(gain), cost=cost, net=round(net), effort_pw=effort,
+                                     confidence=conf, risked=round(net * conf),             # rank key
+                                     per_pw=round(net * conf / effort / 1e5, 2)))           # Rs lakh risked per person-week
+    out["rank"] = [w["id"] for w in sorted(out["waterfall"], key=lambda w: -w["risked"])]
+    out["effort_total_pw"] = sum(b[3] for b in BETS); out["capacity_pw"] = CAPACITY_PW
+    p = copy.deepcopy(STATUS_QUO)
+    for bid, name, change, *_ in BETS: p.update(change)
     out["base"] = evaluate(p)
     out["base_params"] = p
     out["stretch"] = evaluate(STRETCH)
@@ -121,17 +140,36 @@ def run():
     b = out["base"]["cash_by_day1"]
     def with_(**kw):
         q = copy.deepcopy(p); q.update(kw); return evaluate(q)["cash_by_day1"]
-    out["sensitivity"] = {
-        "list prices -25% / +25%": [round(b - 0.25 * (b - with_(self_serve=0, barter_conv=0) * 0) * 0 - 0.25 * out["base"]["core_list"] * p["sell"] * p["price"] * p["cash_share"] * out["base"]["collectible_core"]),
-                                     round(b + 0.25 * out["base"]["core_list"] * p["sell"] * p["price"] * p["cash_share"] * out["base"]["collectible_core"])],
+    core_banked = out["base"]["core_list"] * p["sell"] * p["price"] * p["cash_share"] * out["base"]["collectible_core"]
+    out["sensitivity"] = {   # base case, one input moved at a time
+        "core list prices -25% / +25%": [round(b - 0.25 * core_banked), round(b + 0.25 * core_banked)],
         "sell-through 65% / 85%": [with_(sell=0.65), with_(sell=0.85)],
         "signatures 1 week later / earlier": [with_(curve_shift=p["curve_shift"] - 1), with_(curve_shift=p["curve_shift"] + 1)],
-        "advance uptake halved": None,
     }
     saved = copy.deepcopy(SEGMENTS)
     for k, v in SEGMENTS.items(): SEGMENTS[k] = (v[0], v[1], v[2], v[3] / 2)
     out["sensitivity"]["advance uptake halved"] = evaluate(p)["cash_by_day1"]
     SEGMENTS.update(saved)
+    # Plan funnel for the core inventory (warm channels only). Rates A, anchored on CampusFest warm
+    # channels (D: 39 of 44 brands replied = 89%; 25 of 25 opportunities reached proposal; 24 of 25 signed = 96%)
+    # and haircut hard because Mood Indigo tickets are 5-80x CampusFest's Rs 93k average deal.
+    FUNNEL_RATES = dict(conversation=0.80, proposal=0.55, signed=0.50)
+    core_deals = round(sum(u for _, u, _ in CORE_INVENTORY) * p["sell"])
+    proposals = core_deals / FUNNEL_RATES["signed"]
+    conversations = proposals / FUNNEL_RATES["proposal"]
+    prospects = conversations / FUNNEL_RATES["conversation"]
+    signed_core = out["base"]["core_list"] * p["sell"] * p["price"]
+    out["funnel"] = dict(rates=FUNNEL_RATES, warm_prospects=round(prospects), conversations=round(conversations),
+                         proposals=round(proposals), signed_core=core_deals,
+                         self_serve_packs=round(SELF_SERVE[1] * p["self_serve"]),
+                         barter_topups=round(BARTER_PARTNERS * p["barter_conv"]),
+                         avg_core_deal=round(signed_core / core_deals),
+                         signed_core_value=round(signed_core),
+                         cash_signed_core=round(signed_core * p["cash_share"]),
+                         banked_core=round(signed_core * p["cash_share"] * out["base"]["collectible_core"]))
+    # Reality check: MI corporate sponsorship "more than Rs 1 crore" (DNA India, updated 2013) grown 8-10% a year
+    out["reality_check"] = dict(anchor_cr=1.0, years=13, low_cr=round(1.08 ** 13, 2), high_cr=round(1.10 ** 13, 2),
+                                base_signed_cr=round(out["base"]["signed"] / 1e7, 2))
     return out
 
 
@@ -141,7 +179,9 @@ if __name__ == "__main__":
     for k in ["status_quo", "base", "stretch"]:
         v = r[k]; print(f"{k:11s} signed {L(v['signed'])} cash-signed {L(v['cash_signed'])} by-Day-1 {L(v['cash_by_day1'])} collectible(core) {v['collectible_core']} units {v['units']}")
     print("core list ceiling", L(r["base"]["core_list"]), "+ self-serve", L(SELF_SERVE[1] * SELF_SERVE[2]))
-    for w in r["waterfall"]: print(w["id"], f"+{w['gain']/1e5:.1f} L", "alone", f"{r['alone'][w['id']]/1e5:.1f} L", "score", w["score"], w["name"])
+    for w in r["waterfall"]: print(w["id"], f"+{w['gain']/1e5:.1f} L", f"net {w['net']/1e5:.1f} L", "alone", f"{r['alone'][w['id']]/1e5:.1f} L", f"risked {w['risked']/1e5:.1f} L", "per pw", w["per_pw"], w["name"])
+    print("rank", r["rank"], "effort", r["effort_total_pw"], "of", r["capacity_pw"], "pw")
+    print("funnel", r["funnel"]); print("reality", r["reality_check"])
     print("sign-by", r["sign_by"])
     print("sensitivity", {k: ([L(x) for x in v] if isinstance(v, list) else L(v)) for k, v in r["sensitivity"].items()})
-    json.dump(r, open("analysis/target_model.json", "w"), indent=1, default=str)
+    import os; json.dump(r, open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "target_model.json"), "w"), indent=1, default=str)

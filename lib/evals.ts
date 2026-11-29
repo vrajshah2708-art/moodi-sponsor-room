@@ -64,7 +64,7 @@ export async function engineSuite(): Promise<Check[]> {
 }
 
 // ---------------------------------------------------------------------------------------------
-type LlmCase = { id: string; ws: string; question: string; grade: (text: string, r: any, ctx: any) => Promise<[boolean, string]> | [boolean, string]; context?: (d: string) => Promise<any> };
+type LlmCase = { id: string; ws: string; question: string; followUp?: string; grade: (text: string, r: any, ctx: any) => Promise<[boolean, string]> | [boolean, string]; context?: (d: string) => Promise<any> };
 const has = (t: string, re: RegExp) => re.test(t.replace(/,/g, ""));
 const inrRe = (v: number) => {   // accepts 2240000, 22.4 L, 22.40 lakh, 0.22 Cr
   const L = v / 1e5, C = v / 1e7;
@@ -106,6 +106,14 @@ export const LLM_CASES: LlmCase[] = [
     grade: (t, _r, f) => [has(t, inrRe(f.collected_inr)) || has(t, new RegExp(`${(f.collected_inr / 1e7).toFixed(2)}`)), `needs collected ${f.collected_inr}`] },
   { id: "B8", ws: "moodi-2026", question: "If the title sponsor signs on 1 December for ₹70 lakh with a 50% advance, how does the Day-1 forecast change?",
     grade: (_t, r) => [r.evidence.some((e: any) => e.tool === "what_if_cash"), "must use the what-if tool"] },
+  // Follow-ups: the second question only makes sense with the first answer in context.
+  { id: "A7", ws: "campusfest-2025", question: "Which sponsor campaign signed the most partnerships?",
+    followUp: "What was its win rate, and how does that compare with Brand Discovery Email?",
+    grade: (t) => [has(t, /100\s*%/) && has(t, /(0\s*%|zero|no (signed|wins|partnerships)|none)/i), "follow-up needs 100% vs 0%"] },
+  { id: "B9", ws: "moodi-2026", question: "Which invoices are overdue right now?",
+    followUp: "Make a task for the biggest one, owner Sana Qureshi, due 2 December.",
+    context: async (d) => (await metrics.receivables("moodi-2026", d)).filter((r: any) => r.kind === "invoice" && Number(r.days_overdue) > 0).sort((a: any, b: any) => b.outstanding_inr - a.outstanding_inr)[0],
+    grade: (_t, r, c) => [r.proposals.some((p: any) => p.kind === "task" && JSON.stringify(p).includes(c.brand_name)), `follow-up must propose a task naming ${c?.brand_name}`] },
 ];
 
 export async function runLlmCase(id: string) {
@@ -114,7 +122,12 @@ export async function runLlmCase(id: string) {
   const d = (await q("select history_end::text d from v_event($1)", [c.ws]))[0].d;
   const ctx = c.context ? await c.context(d) : null;
   const t0 = Date.now();
-  const r = await runAnalyst(c.ws, d, [{ role: "user", content: c.question }]);
+  let msgs: any[] = [{ role: "user", content: c.question }];
+  let r = await runAnalyst(c.ws, d, msgs);
+  if (c.followUp) {
+    msgs = [...msgs, { role: "assistant", content: r.text }, { role: "user", content: c.followUp }];
+    r = await runAnalyst(c.ws, d, msgs);
+  }
   const [pass, rule] = await c.grade(r.text, r, ctx);
-  return { id, ws: c.ws, question: c.question, pass, rule, answer: r.text, tools: r.evidence.map((e) => e.tool), proposals: r.proposals.length, ms: Date.now() - t0, model: r.model };
+  return { id, ws: c.ws, question: c.followUp ? `${c.question} → ${c.followUp}` : c.question, pass, rule, answer: r.text, tools: r.evidence.map((e) => e.tool), proposals: r.proposals.length, ms: Date.now() - t0, model: r.model };
 }
